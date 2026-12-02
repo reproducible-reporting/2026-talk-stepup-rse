@@ -6,6 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0
 # Source Materials for the Talk "Rerun, Don't Redo: Executable Publications and Datasets with StepUp"
 
 ![License](https://img.shields.io/github/license/reproducible-reporting/2026-talk-stepup-rse)
+[![prek](https://github.com/reproducible-reporting/2026-talk-stepup-rse/actions/workflows/prek.yaml/badge.svg)](https://github.com/reproducible-reporting/2026-talk-stepup-rse/actions/workflows/prek.yaml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Supported typst release](https://img.shields.io/badge/typst-0.15.1-239dad?logo=typst&logoColor=white)](https://github.com/typst/typst/releases/tag/v0.15.1)
 [![Reproducible Reporting](https://raw.githubusercontent.com/reproducible-reporting/.github/main/profile/logo.svg)](https://github.com/reproducible-reporting)
