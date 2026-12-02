@@ -16,17 +16,30 @@ export UV_PYTHON_INSTALL_DIR=.venv/uv-python
 # Install dependencies
 .venv/bin/uv sync
 
-# Install pre-commit hook
-.venv/bin/uv run pre-commit install
+# Install prek as a pre-commit hook
+.venv/bin/uv run prek install
 
 # Create the shell.sh script
 cat > shell.sh << EOF
 #!/usr/bin/env bash
 export PYTHONNOUSERSITE=1
 export PROJECT_ROOT=$PWD
+
+# Python settings
 source .venv/bin/activate
 export PYTHONPATH="\${PROJECT_ROOT}/workflow/lib:\${PYTHONPATH}"
+
+# Typst settings
+export UGENTISH="\${PROJECT_ROOT}/ugentish"
+export STEPUP_PATH_FILTER="+\${UGENTISH}/"
+export TYPST_PACKAGE_PATH="\${UGENTISH}/typst/packages"
+
 $SHELL -i
 EOF
+
+# Derive an .envrc file from the subshell script.
 head -n-1 shell.sh | tail -n+2 > .envrc
 chmod +x shell.sh
+
+# Clone the ugentish repo
+[ -d ugentish ] || git clone git@github.com:reproducible-reporting/ugentish.git

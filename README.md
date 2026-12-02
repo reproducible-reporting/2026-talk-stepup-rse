@@ -6,7 +6,6 @@ SPDX-License-Identifier: CC-BY-4.0
 # Source Materials for the Talk "Rerun, Don't Redo: Executable Publications and Datasets with StepUp"
 
 ![License](https://img.shields.io/github/license/reproducible-reporting/2026-talk-stepup-rse)
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/reproducible-reporting/2026-talk-stepup-rse/main.svg)](https://results.pre-commit.ci/latest/github/reproducible-reporting/2026-talk-stepup-rse/main)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Supported typst release](https://img.shields.io/badge/typst-0.15.1-239dad?logo=typst&logoColor=white)](https://github.com/typst/typst/releases/tag/v0.15.1)
 [![Reproducible Reporting](https://raw.githubusercontent.com/reproducible-reporting/.github/main/profile/logo.svg)](https://github.com/reproducible-reporting)
@@ -43,15 +42,15 @@ can become an enabler of more ambitious research.
 
 This repository contains the Typst source of the slides,
 all scripts that generate the figures and the data behind them,
-and a [StepUp](https://reproducible-reporting.github.io/stepup-core/) workflow
+and a [StepUp](https://reproducible-reporting.github.io/stepup-core/) workflow.
 
 - [`AUTHORS.md`](AUTHORS.md) for the list of contributors and their affiliations.
 - [`REUSE.toml`](REUSE.toml) for the SPDX license information.
 - [`setup.md`](setup.md) for instructions to set up the software environment,
   using [`setup.sh`](setup.sh) and rebuild the talk from source with StepUp and typst.
 - The [`workflow/`](workflow/) directory is organized as follows:
-  - TODO
-  - ...
+  - [`slides.typ`](workflow/slides.typ) is the presentation source.
+  - [`plan.py`](workflow/plan.py) defines the workflow to rebuild the slides from their sources.
 
 ## License
 

@@ -2,3 +2,20 @@
 # SPDX-License-Identifier: CC-BY-4.0
 
 version = 1
+
+[[annotations]]
+path = [
+    "workflow/logo-ugent.svg",
+    "workflow/logo-fwe.svg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Ghent University <info@ugent.be>"
+SPDX-License-Identifier = "LicenseRef-Logo-UGent"
+
+[[annotations]]
+path = [
+    "workflow/logo-cmm.svg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Center for Molecular Modeling <cmm.office@ugent.be>"
+SPDX-License-Identifier = "LicenseRef-Logo-CMM"

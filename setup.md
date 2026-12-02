@@ -7,13 +7,16 @@ SPDX-License-Identifier: CC-BY-4.0
 
 ## Requirements
 
-You need a Linux environment with the `curl` command installed.
+You need a Linux environment with `git` and `curl` installed.
+The commands below are [Bash](<https://en.wikipedia.org/wiki/Bash_(Unix_shell)>) commands,
+which you can run in a terminal.
+It is assumed that you have a [GitHub.com](https://github.com/) account with SSH access.
 The `./setup.sh` script will bootstrap a minimal self-contained Python environment
 and install StepUp and other dependencies to rebuild the talk from scratch.
 
 The slides are built with [Animo](https://typst.app/universe/package/animo),
 a Typst presentation package.
-It is assumed that you have typst 0.15.0 installed on your system.
+It is assumed that you have [typst](https://github.com/typst/typst) >= 0.15 installed on your system.
 
 ## Getting started
 
@@ -30,8 +33,10 @@ Create the Python environment with the `setup.sh` script:
 ./setup.sh
 ```
 
-This will download and install [uv](https://docs.astral.sh/uv/)
-and create a virtual environment in the `.venv` directory.
+This will download and install [uv](https://docs.astral.sh/uv/),
+create a virtual environment in the `.venv` directory,
+and clone the [ugentish](https://github.com/reproducible-reporting/ugentish) repository
+with the slide theme into the `ugentish` directory.
 
 ### Working in the StepUp environment
 
@@ -64,7 +69,4 @@ cd workflow/
 sb
 ```
 
-One Typst source compiles to three outputs:
-`slides.html` is the animated deck for a browser,
-`slides.pdf` is the static presentation with one page per subslide,
-and `handout.pdf` has one page per slide.
+The build produces `slides.html`, to be used for a presentation in a browser, and `handout.pdf`.
