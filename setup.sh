@@ -27,7 +27,6 @@ export PROJECT_ROOT=$PWD
 
 # Python settings
 source .venv/bin/activate
-export PYTHONPATH="\${PROJECT_ROOT}/workflow/lib:\${PYTHONPATH}"
 
 # Typst settings
 export UGENTISH="\${PROJECT_ROOT}/ugentish"

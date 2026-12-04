@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "class": "root",
+      "label": ""
+    },
+    {
+      "class": "static_file",
+      "label": "plan.py"
+    },
+    {
+      "class": "step",
+      "label": "./plan.py"
+    },
+    {
+      "class": "static_file",
+      "label": "iris.csv"
+    },
+    {
+      "class": "static_file",
+      "label": "plot_petals.py"
+    },
+    {
+      "class": "static_file",
+      "label": "plot_sepals.py"
+    },
+    {
+      "class": "static_file",
+      "label": "report.typ"
+    },
+    {
+      "class": "step",
+      "label": "./plot_petals.py"
+    },
+    {
+      "class": "built_file",
+      "label": "petals.svg"
+    },
+    {
+      "class": "step",
+      "label": "./plot_sepals.py"
+    },
+    {
+      "class": "built_file",
+      "label": "sepals.svg"
+    },
+    {
+      "class": "step",
+      "label": "sr-compile-typst report.typ report.pdf"
+    },
+    {
+      "class": "built_file",
+      "label": "report.pdf"
+    }
+  ],
+  "dependency": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ]
+  ],
+  "provenance": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      11,
+      12
+    ]
+  ]
+}

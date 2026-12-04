@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
+# SPDX-License-Identifier: CC-BY-4.0
+
+# This graph is scaled down to about 8% of its layout to fit the slide,
+# so the default edges and arrowheads would hide the nodes. Instead, edges are thin
+# and translucent (overlapping edges become darker), without arrowheads,
+# and the nodes are enlarged to remain visible.
+min_node_diameter = 4
+terminal_outline_width = 0.5
+edge_color = "0.0"
+edge_width = 0.25
+edge_alpha = 0.30
+arrow_size = 0
+# Fade the edges from shared modules and matplotlibrc, which are used by many steps.
+shared_out_degree = 20
+shared_alpha = 0.08
+highlight = [
+    "uploads/article.pdf",
+    { node = "uploads/article-diff.pdf", side = "left" },
+    "uploads/article.zip",
+    "uploads/cover.pdf",
+    { node = "uploads/reply.pdf", side = "left" },
+    "uploads/supp.pdf",
+    "uploads/supp.zip",
+]

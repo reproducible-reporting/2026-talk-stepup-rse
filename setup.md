@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducibl
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# Software Environment for Building the StepUp Talk
+# Software environment for building the StepUp talk
 
 ## Requirements
 
@@ -16,7 +16,7 @@ and install StepUp and other dependencies to rebuild the talk from scratch.
 
 The slides are built with [Animo](https://typst.app/universe/package/animo),
 a Typst presentation package.
-It is assumed that you have [typst](https://github.com/typst/typst) >= 0.15 installed on your system.
+It is assumed that you have [Typst](https://github.com/typst/typst) >= 0.15 installed on your system.
 
 ## Getting started
 
@@ -36,14 +36,15 @@ Create the Python environment with the `setup.sh` script:
 This will download and install [uv](https://docs.astral.sh/uv/),
 create a virtual environment in the `.venv` directory,
 and clone the [ugentish](https://github.com/reproducible-reporting/ugentish) repository
-with the slide theme into the `ugentish` directory.
+(over ssh) with the slide theme into the `ugentish` directory.
+It also install [prek](https://prek.j178.dev/) as a pre-commit hook.
 
 ### Working in the StepUp environment
 
-Before you can run `stepup build` (or `sb`) or use other packages,
+Before you can run `stepup build` (or `sb`) or use installed tools,
 you need to activate the environment.
 
-A subshell is the simplest robust way to activate the environment.
+A subshell is the simplest and most robust way to activate the environment.
 
 ```bash
 ./shell.sh
@@ -54,18 +55,19 @@ When you exit the subshell, you will return to your original environment.
 
 The more traditional `source .venv/bin/activate` command is not recommended,
 as it does not allow for customization.
-In addition, exiting the shell offers a cleaner way to return to the original environment.
+In addition, exiting the subshell offers a cleaner way to return to the original environment.
 
-For those who prefer to use [`direnv`](https://direnv.net/), a `.envrc` file is also created that activates the environment when you `cd` into the repository.
+For those who prefer to use [`direnv`](https://direnv.net/),
+a `.envrc` file is also created that activates the environment when you `cd` into the repository.
 
 ### Rebuilding the talk
 
-The [`workflow/`](workflow/) directory contains the full source material for the talk,
-and a workflow definition to rebuild most results from scratch.
+The [`talk/`](talk/) directory contains the full source material for the talk,
+and a workflow definition to rebuild the talk from scratch.
 After activating the environment, you can rebuild the talk with the following commands:
 
 ```bash
-cd workflow/
+cd talk/
 sb
 ```
 
