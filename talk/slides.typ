@@ -85,9 +85,9 @@
       Can we do better?
     ]
 
-    - #underline[Support] your "other" goals
-
     - Embed #underline[throughout] the process
+
+    - #underline[Support] your "other" goals
   ])))
   #v(1fr)
 ]
@@ -277,7 +277,7 @@
 
 #slide(animation: {
   import anim: *
-  sub(replace("nb", showjupy(play: true)))
+  sub(handout: true, replace("nb", showjupy(play: true)))
   sub(reveal("name"))
   sub(
     handout: true,
@@ -501,11 +501,11 @@
 #slide(animation: {
   import anim: *
   sub(reveal("build-graph"))
-  sub(reveal("state"))
+  sub(handout: true, reveal("state"))
   sub(hide("state"), reveal("exec"))
-  sub(reveal("build-exec"))
+  sub(handout: true,reveal("build-exec"))
   sub(hide("exec"), reveal("flex"))
-  sub(reveal("build-flex"))
+  sub(handout: true, reveal("build-flex"))
   sub(hide("flex"), reveal("gap"))
 })[
   #grid(
@@ -670,16 +670,16 @@
 
 #slide(animation: {
   import anim: *
-  sub(reveal("cont"), pan(dy: 1cm))
-  sub(reveal("record"), pan(dy: 1.5cm))
-  sub(reveal("stepup"), pan(dy: 2cm))
+  sub(reveal("cont"), pan(dy: 0.5cm))
+  sub(reveal("record"), pan(dy: 1cm))
+  sub(reveal("stepup"), pan(dy: 1.5cm))
 })[
   #set align(center)
 
   #v(5cm)
   = Summary
 
-  #set text(size: 36pt)
+  #set text(size: 32pt)
 
   #v(1.5cm)
   #tag("cont")[Continuous data management]
