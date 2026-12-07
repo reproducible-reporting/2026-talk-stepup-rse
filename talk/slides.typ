@@ -80,7 +80,7 @@
   - #underline[Competition] with "other" goals
 
   #v(1fr)
-  #tag("alt", align(right, box(align(left)[
+  #tag("alt", align(right, box(inset: (right: 1cm), align(left)[
     #text(size: 1.5em, weight: "bold")[
       Can we do better?
     ]
@@ -501,8 +501,7 @@
 #slide(animation: {
   import anim: *
   sub(reveal("build-graph"))
-  sub(handout: true, reveal("state"))
-  sub(hide("state"), reveal("exec"))
+  sub(reveal("exec"))
   sub(handout: true,reveal("build-exec"))
   sub(hide("exec"), reveal("flex"))
   sub(handout: true, reveal("build-flex"))
@@ -543,11 +542,6 @@
   }
 
   #v(2em)
-  #place(tag("state", sidebyside(
-      [*Storage of the current state*],
-      [In memory / database],
-      [Files on disk],
-  )))
   #place(tag("exec", sidebyside(
     [*Execution mode*],
     [
