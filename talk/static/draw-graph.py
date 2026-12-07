@@ -41,7 +41,7 @@ COLORS = {
     "terminal_output": "C9",
     "step": "C0",
     "root": "C7",
-    "static_tree": "C7",
+    "static_tree": "C1",
 }
 # Node classes that are only drawn in the provenance graph.
 PROV_ONLY = {"root", "static_tree"}
