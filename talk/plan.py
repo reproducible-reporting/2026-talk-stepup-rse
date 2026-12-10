@@ -17,5 +17,5 @@ call("./static/split-svg.py", "run", inp="static/goose.svg")
 for path_json in glob("static/graph-*.json"):
     path_toml = path_json.removesuffix(".json") + ".toml"
     call("./static/draw-graph.py", "run", inp=[path_json, path_toml])
-compile_typst("slides.typ", "slides.html", typst_args="--root ..")
-compile_typst("slides.typ", "handout.pdf", typst_args="--root ..")
+compile_typst("slides.typ", "slides.html", path_root="../")
+compile_typst("slides.typ", "handout.pdf", path_root="../")
