@@ -506,6 +506,8 @@
   sub(hide("exec"), reveal("flex"))
   sub(handout: true, reveal("build-flex"))
   sub(hide("flex"), reveal("gap"))
+  sub(reveal("why"))
+  sub(reveal("stepup"))
 })[
   #grid(
     columns: (1fr, 0cm, 1fr),
@@ -576,16 +578,26 @@
     ],
   )))
 
-  #place(tag("gap", align(center)[
-    #v(1em)
-    #text(size: 36pt)[
-      *StepUp* fills this gap:
-
-      #text(fill: ugc.green)[*Dynamic*]
+  #place[
+    #set text(size: 36pt)
+    #set par(leading: 1.2em)
+    #set align(center)
+    #tag("gap", wrap: block)[
+      The gap =
+      #text(fill: ugc.green)[*dynamic*]
       \+
-      #text(fill: ugc.green)[*Incremental*]
+      #text(fill: ugc.teal)[*incremental*]
     ]
-  ]))
+    #tag("why", wrap: block)[
+      Publication workflow =
+      #text(fill: ugc.green)[*emergent*]
+      \+
+      #text(fill: ugc.teal)[*iterative*]
+    ]
+    #tag("stepup", wrap: block)[
+      *StepUp fills this gap*
+    ]
+  ]
 ]
 
 #slide[

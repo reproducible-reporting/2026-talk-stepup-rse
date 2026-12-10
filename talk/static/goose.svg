@@ -26,12 +26,12 @@
      inkscape:zoom="1.2290048"
      inkscape:cx="287.6311"
      inkscape:cy="352.31758"
-     inkscape:window-width="1920"
-     inkscape:window-height="1043"
+     inkscape:window-width="3440"
+     inkscape:window-height="1363"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" />
+     inkscape:current-layer="layer4" />
   <defs
      id="defs1">
     <marker
@@ -143,7 +143,7 @@
          style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:9.31379px;font-family:'Source Sans 3';-inkscape-font-specification:'Source Sans 3, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#0f5d1b;stroke:none;stroke-width:1"
          x="223.00963"
          y="171.65564"
-         id="tspan43">Log</tspan></text>
+         id="tspan43">Log &amp; data</tspan></text>
   </g>
   <g
      inkscape:groupmode="layer"
