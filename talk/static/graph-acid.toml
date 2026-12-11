@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
+# SPDX-License-Identifier: CC-BY-4.0
+
+stagger_degree = 20.0
+
+# Step labels must match the full command in the JSON file, including whitespace.
+# Groups of similar nodes (generated datasets, kernels and plots) are labeled
+# with one representative at the edge of the group.
+highlight = [
+    {node = "plan.py", side = "left"},
+    {node = "./plan.py", side = "left"},
+    {node = "../acidic/src/acidic/__init__.py", text = "acidic library", side = "left"},
+    {node = "kernels/exp2.py", text = "12 × kernels/*.py", side = "right"},
+    {node = "./scripts/generate.py output/codec.zip output/settings.json pow1exp output/pow1exp.zip", text = "12 × ./generate.py", side = "left"},
+    {node = "output/pow1exp.zip", text = "12 × *.zip", side = "left"},
+    {node = "./scripts/summarize.py output/settings.json output/kernels.csv", text = "./summarize.py"},
+    {node = "output/kernels.csv", side = "left"},
+    {node = "./scripts/plot.py ../matplotlibrc output/codec.zip output/settings.json output/exp1p.zip output/exp1w.zip output/exp2.zip output/sho1pcrit.zip output/sho1punder.zip output/sho1wcrit.zip output/sho1wunder.zip output/sho2crit.zip output/sho2under.zip output/pow1p.zip output/pow1exp.zip output/pow1sho.zip output/plot_seqs.svg output/plot_acs.svg output/plot_psds.svg output/plot_msds.svg", text = "./plot.py", side = "left"},
+    {node = "output/plot_msds.svg", text = "4 × *.svg", side = "left"},
+    "git-version.txt",
+    {node = "git-date.txt", side = "left"},
+    {node = "sr-compile-typst overview.typ overview.pdf --sys-input-path official_settings=settings.json used_settings=output/settings.json kernels=output/kernels.csv", text = "sr-compile-typst", side = "left"},
+    {node = "overview.pdf", side = "left"},
+]

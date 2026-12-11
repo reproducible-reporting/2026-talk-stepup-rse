@@ -29,14 +29,12 @@ from stepup.core.api import amend, getenv
 from stepup.core.call import driver
 from stepup.core.path import Path
 
-# Node classes in the exported JSON, plus terminal_output, which is derived here:
-# a built file that is not used as input by any step.
+# Node classes in the exported JSON.
 # The colors refer to the color cycle of UGentish, in which the palette has the following order:
 # C0 blue, C1 red, C2 green, C3 purple, C4 brown, C5 teal, C6 pink, C7 gray, C8 orange, C9 yellow.
 COLORS = {
     "static_file": "C8",
     "built_file": "C9",
-    "terminal_output": "C9",
     "step": "C0",
     "root": "C7",
     "static_tree": "C1",
@@ -44,7 +42,7 @@ COLORS = {
 # Node classes that are only drawn in the provenance graph.
 PROV_ONLY = {"root", "static_tree"}
 
-TERMINAL_OUTLINE_COLOR = "black"
+HIGHLIGHT_OUTLINE_COLOR = "k"
 FIGSIZE = (12, 6.75)
 # Margin around the graph, in points.
 MARGIN = 6.0
@@ -108,12 +106,9 @@ class Settings:
     # Nodes smaller than this diameter in the scaled layout are enlarged.
     # This keeps the nodes of large graphs visible, even if they overlap with their neighbors.
     min_node_diameter: float = 0.0
-    terminal_outline_width: float = 2.0
-    # The color is a Matplotlib color, e.g. a gray level such as "0.7".
-    # Translucent edges (alpha < 1) show overlapping edges as darker areas.
-    edge_color: str = "0.7"
+    edge_color: str = "k"
     edge_width: float = 1.0
-    edge_alpha: float = 1.0
+    edge_alpha: float = 0.5
     # Size of the arrowheads, 0 to omit them, e.g. in large graphs where they hide the nodes.
     # Edges always point upwards, so the arrowheads are not essential.
     arrow_size: float = 12.0
@@ -122,7 +117,7 @@ class Settings:
     # With highlight_diameter = 0, highlighted nodes only get a text label.
     highlight: tuple[Highlight, ...] = ()
     highlight_diameter: float = 8.0
-    highlight_outline_width: float = 1.2
+    highlight_outline_width: float = 1.5
     highlight_fontsize: float = 11.0
 
     @classmethod
@@ -182,13 +177,7 @@ def run(inp: list[str], dest: str = "output"):
     dep.add_edges_from(data["dependency"])
     prov.add_edges_from(data["provenance"])
 
-    # Classify nodes
-    classes = [
-        "terminal_output"
-        if node["class"] == "built_file" and dep.out_degree(i) == 0
-        else node["class"]
-        for i, node in enumerate(data["nodes"])
-    ]
+    classes = [node["class"] for node in data["nodes"]]
     labels = [node["label"] for node in data["nodes"]]
 
     # Determine the style of the nodes
@@ -218,7 +207,8 @@ def find_highlights(
         i = indexes.get(item.node)
         if i is None:
             hint = get_close_matches(item.node, labels, n=3, cutoff=0.5)
-            raise ValueError(f"Node to highlight not found: {item.node!r}. Close matches: {hint}")
+            print(f"Node to highlight not found: {item.node!r}. Close matches: {hint}")
+            continue
         text = item.text
         if text == "":
             if classes[i] == "step":
@@ -334,21 +324,16 @@ def draw(
         path = mpath.Path(points, codes)
         ax.add_patch(PathPatch(path, fill=False, **settings.edge_style))
         if settings.arrow_size > 0:
-            shrink_b = radius
-            if classes[sink] == "terminal_output":
-                shrink_b += 0.5 * settings.terminal_outline_width
-            add_arrowhead(ax, path, radius, shrink_b, scale, settings)
+            add_arrowhead(ax, path, radius, scale, settings)
 
-    # Nodes without outline, except for terminal outputs.
-    terminal = [classes[i] == "terminal_output" for i in graph]
+    # Nodes without outline.
     ax.scatter(
         *np.transpose([pos[i] for i in graph]),
         # Marker area, in points squared.
         s=(2 * radius) ** 2,
         c=[COLORS[classes[i]] for i in graph],
         marker="o",
-        edgecolors=[TERMINAL_OUTLINE_COLOR if t else "none" for t in terminal],
-        linewidths=[settings.terminal_outline_width if t else 0.0 for t in terminal],
+        edgecolors="none",
         zorder=2,
     )
 
@@ -366,12 +351,12 @@ def draw(
                 marker="o",
                 markersize=diameter,
                 markerfacecolor=COLORS[classes[i]],
-                markeredgecolor=TERMINAL_OUTLINE_COLOR,
+                markeredgecolor=HIGHLIGHT_OUTLINE_COLOR,
                 markeredgewidth=settings.highlight_outline_width,
                 zorder=3,
             )
         (dx, dy), halign, valign = SIDES[item.side]
-        # A gap of 4 points between the node (including a terminal outline) and the text.
+        # A gap of 4 points between the node and the text.
         offset = 0.5 * diameter + 4
         ax.annotate(
             item.text,
@@ -410,14 +395,13 @@ def fit_axes(ax, bbox: tuple[float, float, float, float]) -> float:
 def add_arrowhead(
     ax,
     path: mpath.Path,
-    shrink_a: float,
-    shrink_b: float,
+    shrink: float,
     scale: float,
     settings: Settings,
 ):
     """Add an arrowhead halfway the visible part of a path of cubic Bézier curves.
 
-    The visible part excludes a length shrink_a at the start and shrink_b at the end (in points),
+    The visible part excludes a length shrink at both ends (in points),
     i.e. the parts of the path hidden behind the nodes.
     One unit of length in the path is `scale` points in the figure (see `fit_axes`).
     """
@@ -429,12 +413,11 @@ def add_arrowhead(
     arc = scale * np.concatenate(
         [[0.0], np.cumsum(np.linalg.norm(np.diff(samples, axis=0), axis=1))]
     )
-    end = arc[-1] - shrink_b
-    if end <= shrink_a:
+    if arc[-1] <= 2 * shrink:
         return
     # The default head length of the -|> style is 0.4 times the mutation scale.
     half = 0.2 * settings.arrow_size
-    middle = 0.5 * (shrink_a + end)
+    middle = 0.5 * arc[-1]
     tail, tip = (
         (np.interp(s, arc, samples[:, 0]), np.interp(s, arc, samples[:, 1]))
         for s in (middle - half, middle + half)

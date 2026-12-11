@@ -6,7 +6,14 @@ SPDX-License-Identifier: CC-BY-4.0
 # Talk Authors
 
 - Toon Verstraelen <Toon.Verstraelen@UGent.be> `CMM`
+- Robbe Bohy <Robbe.Bohy@UGent.be> `CMM`
+- August Rogier <August.Rogier@uantwerpen.be> `MOSAIC`
 
 ## Affiliations
 
-- `CMM`: Center for Molecular Modeling, Technologiepark-Zwijnaarde, B9052 Zwijnaarde, Ghent University, Belgium
+- `CMM`:
+  Center for Molecular Modeling, Technologiepark-Zwijnaarde 46,
+  9052 Zwijnaarde, Ghent University, Belgium
+- `MOSAIC`:
+  Modelling and Simulation in Chemistry, Groenenborgerlaan 171,
+  2020 Antwerpen, University of Antwerp, Belgium

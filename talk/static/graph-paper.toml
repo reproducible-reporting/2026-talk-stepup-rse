@@ -6,10 +6,8 @@
 # and translucent (overlapping edges become darker), without arrowheads,
 # and the nodes are enlarged to remain visible.
 min_node_diameter = 4
-terminal_outline_width = 0.5
-edge_color = "0.0"
-edge_width = 0.25
-edge_alpha = 0.30
+edge_width = 0.3
+edge_alpha = 0.4
 arrow_size = 0
 
 highlight = [

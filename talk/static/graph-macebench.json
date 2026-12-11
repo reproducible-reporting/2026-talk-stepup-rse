@@ -1,0 +1,636 @@
+{
+  "nodes": [
+    {
+      "class": "root",
+      "label": ""
+    },
+    {
+      "class": "static_file",
+      "label": "plan.py"
+    },
+    {
+      "class": "step",
+      "label": "./plan.py"
+    },
+    {
+      "class": "static_tree",
+      "label": "static/"
+    },
+    {
+      "class": "static_tree",
+      "label": "scripts/"
+    },
+    {
+      "class": "static_file",
+      "label": "1-mace/gpu/test.extxyz"
+    },
+    {
+      "class": "static_file",
+      "label": "1-mace/gpu/train.extxyz"
+    },
+    {
+      "class": "static_file",
+      "label": "1-mace/gpu/parameters.yaml"
+    },
+    {
+      "class": "step",
+      "label": "sc-render-jinja static/job_template_mace_gpu.sh 1_gpus/slurmjob.sh --json='{\"job_name\": \"mace_1_gpus/\", \"partition\": \"zen4_h200\", \"nodes\": 1, \"gpus_per_node\": 1, \"ntasks_per_node\": 1, \"cpus_per_task\": 24, \"account\": \"zen4-h200-2026_start_033-1\", \"walltime\": \"00:10:00\", \"project_root\": \"/sofia/projects/2026_start_033/benchmarking\", \"module_dir\": \"/sofia/projects/2026_start_033/benchmarking/modules/all\", \"pyscript\": \"scripts/train_mace.py\", \"parameters\": \"1-mace/gpu/parameters.yaml\", \"carbontracking\": true}'"
+    },
+    {
+      "class": "static_file",
+      "label": "static/job_template_mace_gpu.sh"
+    },
+    {
+      "class": "built_file",
+      "label": "1_gpus/slurmjob.sh"
+    },
+    {
+      "class": "step",
+      "label": "sq-sbatch-and-wait  # wd=1_gpus"
+    },
+    {
+      "class": "built_file",
+      "label": "1_gpus/MACE.model"
+    },
+    {
+      "class": "built_file",
+      "label": "1_gpus/slurmjob.err"
+    },
+    {
+      "class": "built_file",
+      "label": "1_gpus/slurmjob.out"
+    },
+    {
+      "class": "built_file",
+      "label": "1_gpus/slurmjob.ret"
+    },
+    {
+      "class": "built_file",
+      "label": "1_gpus/slurmjob.log"
+    },
+    {
+      "class": "step",
+      "label": "sc-render-jinja static/job_template_mace_gpu.sh 2_gpus/slurmjob.sh --json='{\"job_name\": \"mace_2_gpus/\", \"partition\": \"zen4_h200\", \"nodes\": 1, \"gpus_per_node\": 2, \"ntasks_per_node\": 2, \"cpus_per_task\": 24, \"account\": \"zen4-h200-2026_start_033-1\", \"walltime\": \"00:10:00\", \"project_root\": \"/sofia/projects/2026_start_033/benchmarking\", \"module_dir\": \"/sofia/projects/2026_start_033/benchmarking/modules/all\", \"pyscript\": \"scripts/train_mace.py\", \"parameters\": \"1-mace/gpu/parameters.yaml\", \"carbontracking\": true}'"
+    },
+    {
+      "class": "built_file",
+      "label": "2_gpus/slurmjob.sh"
+    },
+    {
+      "class": "step",
+      "label": "sq-sbatch-and-wait  # wd=2_gpus"
+    },
+    {
+      "class": "built_file",
+      "label": "2_gpus/MACE.model"
+    },
+    {
+      "class": "built_file",
+      "label": "2_gpus/slurmjob.err"
+    },
+    {
+      "class": "built_file",
+      "label": "2_gpus/slurmjob.out"
+    },
+    {
+      "class": "built_file",
+      "label": "2_gpus/slurmjob.ret"
+    },
+    {
+      "class": "built_file",
+      "label": "2_gpus/slurmjob.log"
+    },
+    {
+      "class": "step",
+      "label": "sc-render-jinja static/job_template_mace_gpu.sh 4_gpus/slurmjob.sh --json='{\"job_name\": \"mace_4_gpus/\", \"partition\": \"zen4_h200\", \"nodes\": 1, \"gpus_per_node\": 4, \"ntasks_per_node\": 4, \"cpus_per_task\": 24, \"account\": \"zen4-h200-2026_start_033-1\", \"walltime\": \"00:10:00\", \"project_root\": \"/sofia/projects/2026_start_033/benchmarking\", \"module_dir\": \"/sofia/projects/2026_start_033/benchmarking/modules/all\", \"pyscript\": \"scripts/train_mace.py\", \"parameters\": \"1-mace/gpu/parameters.yaml\", \"carbontracking\": true}'"
+    },
+    {
+      "class": "built_file",
+      "label": "4_gpus/slurmjob.sh"
+    },
+    {
+      "class": "step",
+      "label": "sq-sbatch-and-wait  # wd=4_gpus"
+    },
+    {
+      "class": "built_file",
+      "label": "4_gpus/MACE.model"
+    },
+    {
+      "class": "built_file",
+      "label": "4_gpus/slurmjob.err"
+    },
+    {
+      "class": "built_file",
+      "label": "4_gpus/slurmjob.out"
+    },
+    {
+      "class": "built_file",
+      "label": "4_gpus/slurmjob.ret"
+    },
+    {
+      "class": "built_file",
+      "label": "4_gpus/slurmjob.log"
+    },
+    {
+      "class": "step",
+      "label": "sc-render-jinja static/job_template_mace_gpu.sh 8_gpus/slurmjob.sh --json='{\"job_name\": \"mace_8_gpus/\", \"partition\": \"zen4_h200\", \"nodes\": 1, \"gpus_per_node\": 8, \"ntasks_per_node\": 8, \"cpus_per_task\": 24, \"account\": \"zen4-h200-2026_start_033-1\", \"walltime\": \"00:10:00\", \"project_root\": \"/sofia/projects/2026_start_033/benchmarking\", \"module_dir\": \"/sofia/projects/2026_start_033/benchmarking/modules/all\", \"pyscript\": \"scripts/train_mace.py\", \"parameters\": \"1-mace/gpu/parameters.yaml\", \"carbontracking\": true}'"
+    },
+    {
+      "class": "built_file",
+      "label": "8_gpus/slurmjob.sh"
+    },
+    {
+      "class": "step",
+      "label": "sq-sbatch-and-wait  # wd=8_gpus"
+    },
+    {
+      "class": "built_file",
+      "label": "8_gpus/MACE.model"
+    },
+    {
+      "class": "built_file",
+      "label": "8_gpus/slurmjob.err"
+    },
+    {
+      "class": "built_file",
+      "label": "8_gpus/slurmjob.out"
+    },
+    {
+      "class": "built_file",
+      "label": "8_gpus/slurmjob.ret"
+    },
+    {
+      "class": "built_file",
+      "label": "8_gpus/slurmjob.log"
+    },
+    {
+      "class": "step",
+      "label": "scripts/process_gpu.py --number_of_nodes 1 1 1 1 --number_of_cores 24 48 96 192 --number_of_gpus 1 2 4 8 --carbontracking"
+    },
+    {
+      "class": "static_file",
+      "label": "scripts/process_gpu.py"
+    },
+    {
+      "class": "built_file",
+      "label": "bm_gpu.csv"
+    },
+    {
+      "class": "built_file",
+      "label": "cbn_gpu.csv"
+    },
+    {
+      "class": "step",
+      "label": "scripts/plot_gpu.py --title 'Parallel Efficiency Test: MACE - GPU' --highlight --carbontracking"
+    },
+    {
+      "class": "static_file",
+      "label": "scripts/plot_gpu.py"
+    },
+    {
+      "class": "built_file",
+      "label": "bm_gpu.png"
+    },
+    {
+      "class": "built_file",
+      "label": "bmcbn_gpu.png"
+    },
+    {
+      "class": "built_file",
+      "label": "cbn_gpu.png"
+    }
+  ],
+  "dependency": [
+    [
+      1,
+      2
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      5,
+      19
+    ],
+    [
+      5,
+      27
+    ],
+    [
+      5,
+      35
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      19
+    ],
+    [
+      6,
+      27
+    ],
+    [
+      6,
+      35
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      7,
+      27
+    ],
+    [
+      7,
+      35
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      9,
+      17
+    ],
+    [
+      9,
+      25
+    ],
+    [
+      9,
+      33
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      12,
+      41
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      21
+    ],
+    [
+      19,
+      22
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      19,
+      24
+    ],
+    [
+      20,
+      41
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      27,
+      29
+    ],
+    [
+      27,
+      30
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      27,
+      32
+    ],
+    [
+      28,
+      41
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      35,
+      37
+    ],
+    [
+      35,
+      38
+    ],
+    [
+      35,
+      39
+    ],
+    [
+      35,
+      40
+    ],
+    [
+      36,
+      41
+    ],
+    [
+      41,
+      43
+    ],
+    [
+      41,
+      44
+    ],
+    [
+      42,
+      41
+    ],
+    [
+      43,
+      45
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      45,
+      47
+    ],
+    [
+      45,
+      48
+    ],
+    [
+      45,
+      49
+    ],
+    [
+      46,
+      45
+    ]
+  ],
+  "provenance": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      2,
+      17
+    ],
+    [
+      2,
+      19
+    ],
+    [
+      2,
+      25
+    ],
+    [
+      2,
+      27
+    ],
+    [
+      2,
+      33
+    ],
+    [
+      2,
+      35
+    ],
+    [
+      2,
+      41
+    ],
+    [
+      2,
+      45
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      42
+    ],
+    [
+      4,
+      46
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      21
+    ],
+    [
+      19,
+      22
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      19,
+      24
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      27,
+      29
+    ],
+    [
+      27,
+      30
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      27,
+      32
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      35,
+      37
+    ],
+    [
+      35,
+      38
+    ],
+    [
+      35,
+      39
+    ],
+    [
+      35,
+      40
+    ],
+    [
+      41,
+      43
+    ],
+    [
+      41,
+      44
+    ],
+    [
+      45,
+      47
+    ],
+    [
+      45,
+      48
+    ],
+    [
+      45,
+      49
+    ]
+  ]
+}

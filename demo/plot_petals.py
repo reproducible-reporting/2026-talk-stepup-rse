@@ -13,7 +13,7 @@ for species, group in df.groupby("species"):
         group["petal_length"],
         group["petal_width"],
         label=species,
-        s=10,
+        s=8,
     )
 ax.set_xlabel("Petal length [cm]")
 ax.set_ylabel("Petal width [cm]")

@@ -25,7 +25,11 @@
     #text(size: 0.7em)[Executable Publications and Datasets with StepUp]
   ],
   subtitle: [Research Software Engineering day (4th edition)],
-  authors: [Toon Verstraelen],
+  authors: [
+    #underline[Toon Verstraelen],
+    Robbe Bohy,
+    August Mortier
+  ],
   note: [15 December 2026 -- Ghent, Belgium]
 )
 
@@ -630,14 +634,6 @@
 ]
 
 #slide[
-  #raw(
-    read("plan.py").split("\n").slice(4).join("\n"),
-    lang: "python",
-    block: true,
-  )
-]
-
-#slide[
   #place(top+left, dy: 1cm, image("output/graph-slides-dep.svg", width: 100%))
   *Dependency graph* of these slides
 ]
@@ -647,6 +643,29 @@
   *Provenance graph* of these slides
 ]
 
+#slide[
+  #v(0.5cm)
+  #image("output/graph-macebench-dep.svg", width: 100%)
+  #place(top+left)[*Dependency graph* of a Tier-1 application benchmark]
+]
+
+#slide[
+  #v(0.5cm)
+  #image("output/graph-macebench-prov.svg", width: 100%)
+  #place(top+left)[*Provenance graph* of a Tier-1 application benchmark]
+]
+
+#slide[
+  #v(0.5cm)
+  #image("output/graph-acid-dep.svg", width: 100%)
+  #place(top+left)[*Dependency graph* of the ACID dataset]
+]
+
+#slide[
+  #v(0.5cm)
+  #image("output/graph-acid-prov.svg", width: 100%)
+  #place(top+left)[*Provenance graph* of the ACID dataset]
+]
 
 #slide[
   = Recent article
@@ -667,6 +686,11 @@
 #slide[
   #image("output/graph-paper-dep.svg", width: 100%)
   #place(top+left)[*Dependency graph* of the article]
+]
+
+#slide[
+  #image("output/graph-paper-prov.svg", width: 100%)
+  #place(top+left)[*Provenance graph* of the article]
 ]
 
 #slide(animation: {

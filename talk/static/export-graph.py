@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: CC-BY-4.0
 """Export the workflow graph of a StepUp database (.stepup/graph.db) to JSON.
 
-Run this script outside the workflow, i.e. not from plan.py.
-It only depends on the Python standard library, not on StepUp,
-so it relies on the following details of StepUp's SQLite schema (stepup-core 4.x):
+Run this script outside the workflow, i.e. not from its own plan.py.
+It only depends on the Python standard library and on some constants from StepUp Core.
+The graph is read from the database using an SQL expression based on StepUp's database schema:
 
 - `node(i, kind, label, creator, detached)`:
   one row per node, where `creator -> i` is a provenance edge.
@@ -13,7 +13,6 @@ so it relies on the following details of StepUp's SQLite schema (stepup-core 4.x
   The root node is its own creator.
 - `dependency(source, sink)`: one row per dependency edge.
 - `file(node, state)`: the state of every file node.
-  The states of the STATIC role are UNCONFIRMED (12), MISSING (13) and CONFIRMED (14).
 
 To keep the graph readable, only the following nodes are exported:
 
@@ -25,7 +24,7 @@ To keep the graph readable, only the following nodes are exported:
 
 Unused static files and static trees creating only unused files are excluded.
 So are detached nodes (leftovers from earlier runs, no longer part of the workflow),
-and all edges that touch an excluded node.
+volatile files, and all edges that touch an excluded node.
 The self-loop of the root node (its own creator) is not exported as a provenance edge.
 
 The JSON output has the following layout:

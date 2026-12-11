@@ -1,9 +1,6 @@
 # SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
 # SPDX-License-Identifier: CC-BY-4.0
 
-edge_alpha = 0.35
-edge_color = "0.0"
-
 # Label every node, without enlarging or outlining it.
 highlight_diameter = 0
 highlight_fontsize = 14

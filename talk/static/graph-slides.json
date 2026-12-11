@@ -13,40 +13,12 @@
       "label": "./plan.py"
     },
     {
-      "class": "static_file",
-      "label": "slides.typ"
-    },
-    {
-      "class": "static_file",
-      "label": "../ugentish/typst/packages/ugentish/animo-ugentish/0.1.0/lib.typ"
-    },
-    {
-      "class": "static_file",
-      "label": "../ugentish/typst/packages/ugentish/animo-ugentish/0.1.0/typst.toml"
-    },
-    {
-      "class": "static_file",
-      "label": "../ugentish/typst/packages/ugentish/ugentish/0.1.0/colors.toml"
-    },
-    {
-      "class": "static_file",
-      "label": "../ugentish/typst/packages/ugentish/ugentish/0.1.0/lib.typ"
-    },
-    {
-      "class": "static_file",
-      "label": "../ugentish/typst/packages/ugentish/ugentish/0.1.0/typst.toml"
+      "class": "static_tree",
+      "label": "../demo/"
     },
     {
       "class": "static_tree",
       "label": "../ugentish/"
-    },
-    {
-      "class": "built_file",
-      "label": "slides.html"
-    },
-    {
-      "class": "built_file",
-      "label": "handout.pdf"
     },
     {
       "class": "static_tree",
@@ -58,7 +30,39 @@
     },
     {
       "class": "static_file",
+      "label": "slides.typ"
+    },
+    {
+      "class": "static_file",
       "label": "static/goose.svg"
+    },
+    {
+      "class": "static_file",
+      "label": "static/split-svg.py"
+    },
+    {
+      "class": "static_file",
+      "label": "static/draw-graph.py"
+    },
+    {
+      "class": "static_file",
+      "label": "static/graph-demo.toml"
+    },
+    {
+      "class": "static_file",
+      "label": "static/graph-paper.json"
+    },
+    {
+      "class": "static_file",
+      "label": "static/graph-paper.toml"
+    },
+    {
+      "class": "static_file",
+      "label": "static/graph-slides.json"
+    },
+    {
+      "class": "static_file",
+      "label": "static/graph-slides.toml"
     },
     {
       "class": "built_file",
@@ -105,6 +109,42 @@
       "label": "output/goose-wait.svg"
     },
     {
+      "class": "step",
+      "label": "sr-compile-typst slides.typ slides.html --root=../"
+    },
+    {
+      "class": "built_file",
+      "label": "slides.html"
+    },
+    {
+      "class": "step",
+      "label": "sr-compile-typst slides.typ handout.pdf --root=../"
+    },
+    {
+      "class": "built_file",
+      "label": "handout.pdf"
+    },
+    {
+      "class": "static_file",
+      "label": "../ugentish/typst/packages/ugentish/animo-ugentish/0.1.0/lib.typ"
+    },
+    {
+      "class": "static_file",
+      "label": "../ugentish/typst/packages/ugentish/animo-ugentish/0.1.0/typst.toml"
+    },
+    {
+      "class": "static_file",
+      "label": "../ugentish/typst/packages/ugentish/ugentish/0.1.0/colors.toml"
+    },
+    {
+      "class": "static_file",
+      "label": "../ugentish/typst/packages/ugentish/ugentish/0.1.0/lib.typ"
+    },
+    {
+      "class": "static_file",
+      "label": "../ugentish/typst/packages/ugentish/ugentish/0.1.0/typst.toml"
+    },
+    {
       "class": "static_file",
       "label": "logo/cmm.svg"
     },
@@ -115,6 +155,10 @@
     {
       "class": "static_file",
       "label": "logo/ugent.svg"
+    },
+    {
+      "class": "built_file",
+      "label": "output/graph-demo-dep.svg"
     },
     {
       "class": "static_file",
@@ -142,19 +186,19 @@
     },
     {
       "class": "static_file",
-      "label": "static/split-svg.py"
+      "label": "../ugentish/matplotlib/matplotlibrc"
     },
     {
-      "class": "static_file",
-      "label": "static/draw-graph.py"
+      "class": "built_file",
+      "label": "output/graph-demo-prov.svg"
     },
     {
-      "class": "static_file",
-      "label": "static/graph-slides.json"
+      "class": "built_file",
+      "label": "output/graph-paper-dep.svg"
     },
     {
-      "class": "step",
-      "label": "./static/split-svg.py run '{\"inp\": [\"static/goose.svg\"]}'"
+      "class": "built_file",
+      "label": "output/graph-paper-prov.svg"
     },
     {
       "class": "built_file",
@@ -166,63 +210,75 @@
     },
     {
       "class": "static_file",
-      "label": "../ugentish/matplotlib/matplotlibrc"
+      "label": "static/graph-acid.json"
     },
     {
-      "class": "step",
-      "label": "sr-compile-typst slides.typ slides.html --typst-args='--root ..'"
-    },
-    {
-      "class": "step",
-      "label": "sr-compile-typst slides.typ handout.pdf --typst-args='--root ..'"
+      "class": "static_file",
+      "label": "static/graph-acid.toml"
     },
     {
       "class": "built_file",
-      "label": "output/graph-demo-dep.svg"
-    },
-    {
-      "class": "static_file",
-      "label": "static/graph-demo.json"
+      "label": "output/graph-acid-dep.svg"
     },
     {
       "class": "built_file",
-      "label": "output/graph-demo-prov.svg"
-    },
-    {
-      "class": "static_file",
-      "label": "static/graph-paper.json"
+      "label": "output/graph-acid-prov.svg"
     },
     {
       "class": "built_file",
-      "label": "output/graph-paper-dep.svg"
+      "label": "output/graph-macebench-dep.svg"
+    },
+    {
+      "class": "static_file",
+      "label": "static/graph-macebench.json"
+    },
+    {
+      "class": "static_file",
+      "label": "static/graph-macebench.toml"
     },
     {
       "class": "built_file",
-      "label": "output/graph-paper-prov.svg"
+      "label": "output/graph-macebench-prov.svg"
     },
     {
       "class": "step",
-      "label": "./static/draw-graph.py run '{\"inp\": [\"static/graph-demo.json\", \"static/graph-demo.toml\"]}'"
+      "label": "static/split-svg.py run '{\"inp\": [\"static/goose.svg\"]}'"
     },
     {
       "class": "static_file",
-      "label": "static/graph-demo.toml"
+      "label": "../demo/.stepup/graph.db"
+    },
+    {
+      "class": "static_file",
+      "label": "static/export-graph.py"
+    },
+    {
+      "class": "built_file",
+      "label": "output/graph-demo.json"
     },
     {
       "class": "step",
-      "label": "./static/draw-graph.py run '{\"inp\": [\"static/graph-paper.json\", \"static/graph-paper.toml\"]}'"
-    },
-    {
-      "class": "static_file",
-      "label": "static/graph-paper.toml"
+      "label": "static/export-graph.py ../demo/.stepup/graph.db output/graph-demo.json"
     },
     {
       "class": "step",
-      "label": "./static/draw-graph.py run '{\"inp\": [\"static/graph-slides.json\", \"static/graph-slides.toml\"]}'"
+      "label": "static/draw-graph.py run '{\"inp\": [\"static/graph-acid.json\", \"static/graph-acid.toml\"]}'"
     },
     {
-      "class": "static_file",
-      "label": "static/graph-slides.toml"
+      "class": "step",
+      "label": "static/draw-graph.py run '{\"inp\": [\"static/graph-macebench.json\", \"static/graph-macebench.toml\"]}'"
+    },
+    {
+      "class": "step",
+      "label": "static/draw-graph.py run '{\"inp\": [\"static/graph-paper.json\", \"static/graph-paper.toml\"]}'"
+    },
+    {
+      "class": "step",
+      "label": "static/draw-graph.py run '{\"inp\": [\"static/graph-slides.json\", \"static/graph-slides.toml\"]}'"
+    },
+    {
+      "class": "step",
+      "label": "static/draw-graph.py run '{\"inp\": [\"output/graph-demo.json\", \"static/graph-demo.toml\"]}'"
     }
   ],
   "dependency": [
@@ -231,400 +287,484 @@
       2
     ],
     [
-      1,
-      42
-    ],
-    [
-      1,
-      43
-    ],
-    [
-      3,
-      42
-    ],
-    [
-      3,
-      43
-    ],
-    [
-      4,
-      42
-    ],
-    [
-      4,
-      43
-    ],
-    [
-      5,
-      42
-    ],
-    [
-      5,
-      43
-    ],
-    [
-      6,
-      42
-    ],
-    [
-      6,
-      43
+      7,
+      27
     ],
     [
       7,
-      42
-    ],
-    [
-      7,
-      43
+      29
     ],
     [
       8,
-      42
+      60
     ],
     [
-      8,
-      43
+      9,
+      60
+    ],
+    [
+      10,
+      65
+    ],
+    [
+      10,
+      66
+    ],
+    [
+      10,
+      67
+    ],
+    [
+      10,
+      68
+    ],
+    [
+      10,
+      69
+    ],
+    [
+      11,
+      69
+    ],
+    [
+      12,
+      67
+    ],
+    [
+      13,
+      67
     ],
     [
       14,
-      38
+      68
     ],
     [
       15,
-      42
-    ],
-    [
-      15,
-      43
+      68
     ],
     [
       16,
-      42
+      27
     ],
     [
       16,
-      43
+      29
     ],
     [
       17,
-      42
+      27
     ],
     [
       17,
-      43
+      29
     ],
     [
       18,
-      42
+      27
     ],
     [
       18,
-      43
+      29
     ],
     [
       19,
-      42
+      27
     ],
     [
       19,
-      43
+      29
     ],
     [
       20,
-      42
+      27
     ],
     [
       20,
-      43
+      29
     ],
     [
       21,
-      42
+      27
     ],
     [
       21,
-      43
+      29
     ],
     [
       22,
-      42
+      27
     ],
     [
       22,
-      43
+      29
     ],
     [
       23,
-      42
+      27
     ],
     [
       23,
-      43
+      29
     ],
     [
       24,
-      42
+      27
     ],
     [
       24,
-      43
+      29
     ],
     [
       25,
-      42
+      27
     ],
     [
       25,
-      43
+      29
     ],
     [
       26,
-      42
+      27
     ],
     [
       26,
-      43
+      29
     ],
     [
       27,
-      42
-    ],
-    [
-      27,
-      43
-    ],
-    [
-      28,
-      42
-    ],
-    [
-      28,
-      43
+      28
     ],
     [
       29,
-      42
-    ],
-    [
-      29,
-      43
-    ],
-    [
-      30,
-      42
-    ],
-    [
-      30,
-      43
+      30
     ],
     [
       31,
-      42
+      27
     ],
     [
       31,
-      43
+      29
     ],
     [
       32,
-      42
+      27
     ],
     [
       32,
-      43
+      29
     ],
     [
       33,
-      42
+      27
     ],
     [
       33,
-      43
+      29
     ],
     [
       34,
-      42
+      27
     ],
     [
       34,
-      43
+      29
     ],
     [
       35,
-      38
+      27
+    ],
+    [
+      35,
+      29
     ],
     [
       36,
-      50
+      27
     ],
     [
       36,
-      52
-    ],
-    [
-      36,
-      54
+      29
     ],
     [
       37,
-      54
+      27
+    ],
+    [
+      37,
+      29
     ],
     [
       38,
-      15
+      27
     ],
     [
       38,
-      16
-    ],
-    [
-      38,
-      17
-    ],
-    [
-      38,
-      18
-    ],
-    [
-      38,
-      19
-    ],
-    [
-      38,
-      20
-    ],
-    [
-      38,
-      21
-    ],
-    [
-      38,
-      22
-    ],
-    [
-      38,
-      23
-    ],
-    [
-      38,
-      24
-    ],
-    [
-      38,
-      25
+      29
     ],
     [
       39,
-      42
+      27
     ],
     [
       39,
-      43
+      29
     ],
     [
       40,
-      42
+      27
     ],
     [
       40,
-      43
+      29
     ],
     [
       41,
-      50
+      27
     ],
     [
       41,
-      52
-    ],
-    [
-      41,
-      54
+      29
     ],
     [
       42,
-      10
+      27
+    ],
+    [
+      42,
+      29
     ],
     [
       43,
-      11
+      27
+    ],
+    [
+      43,
+      29
     ],
     [
       44,
-      42
+      27
     ],
     [
       44,
-      43
+      29
     ],
     [
       45,
-      50
+      27
+    ],
+    [
+      45,
+      29
     ],
     [
       46,
-      42
+      65
     ],
     [
       46,
-      43
+      66
+    ],
+    [
+      46,
+      67
+    ],
+    [
+      46,
+      68
+    ],
+    [
+      46,
+      69
     ],
     [
       47,
-      52
+      27
+    ],
+    [
+      47,
+      29
     ],
     [
       48,
-      42
+      27
     ],
     [
       48,
-      43
+      29
     ],
     [
       49,
-      42
+      27
     ],
     [
       49,
-      43
+      29
     ],
     [
       50,
-      44
+      27
     ],
     [
       50,
-      46
+      29
     ],
     [
       51,
-      50
+      27
+    ],
+    [
+      51,
+      29
     ],
     [
       52,
-      48
-    ],
-    [
-      52,
-      49
+      65
     ],
     [
       53,
-      52
+      65
     ],
     [
       54,
-      39
+      27
     ],
     [
       54,
-      40
+      29
     ],
     [
       55,
+      27
+    ],
+    [
+      55,
+      29
+    ],
+    [
+      56,
+      27
+    ],
+    [
+      56,
+      29
+    ],
+    [
+      57,
+      66
+    ],
+    [
+      58,
+      66
+    ],
+    [
+      59,
+      27
+    ],
+    [
+      59,
+      29
+    ],
+    [
+      60,
+      16
+    ],
+    [
+      60,
+      17
+    ],
+    [
+      60,
+      18
+    ],
+    [
+      60,
+      19
+    ],
+    [
+      60,
+      20
+    ],
+    [
+      60,
+      21
+    ],
+    [
+      60,
+      22
+    ],
+    [
+      60,
+      23
+    ],
+    [
+      60,
+      24
+    ],
+    [
+      60,
+      25
+    ],
+    [
+      60,
+      26
+    ],
+    [
+      61,
+      64
+    ],
+    [
+      62,
+      64
+    ],
+    [
+      63,
+      69
+    ],
+    [
+      64,
+      63
+    ],
+    [
+      65,
       54
+    ],
+    [
+      65,
+      55
+    ],
+    [
+      66,
+      56
+    ],
+    [
+      66,
+      59
+    ],
+    [
+      67,
+      48
+    ],
+    [
+      67,
+      49
+    ],
+    [
+      68,
+      50
+    ],
+    [
+      68,
+      51
+    ],
+    [
+      69,
+      39
+    ],
+    [
+      69,
+      47
     ]
   ],
   "provenance": [
@@ -642,211 +782,267 @@
     ],
     [
       2,
-      9
-    ],
-    [
-      2,
-      12
-    ],
-    [
-      2,
-      13
-    ],
-    [
-      2,
-      38
-    ],
-    [
-      2,
-      42
-    ],
-    [
-      2,
-      43
-    ],
-    [
-      2,
-      50
-    ],
-    [
-      2,
-      52
-    ],
-    [
-      2,
-      54
-    ],
-    [
-      9,
       4
     ],
     [
-      9,
+      2,
       5
     ],
     [
-      9,
+      2,
       6
     ],
     [
-      9,
+      2,
       7
     ],
     [
-      9,
-      8
-    ],
-    [
-      9,
-      41
-    ],
-    [
-      12,
-      26
-    ],
-    [
-      12,
+      2,
       27
     ],
     [
-      12,
-      28
-    ],
-    [
-      13,
-      14
-    ],
-    [
-      13,
+      2,
       29
     ],
     [
-      13,
-      30
+      2,
+      60
     ],
     [
-      13,
+      2,
+      64
+    ],
+    [
+      2,
+      65
+    ],
+    [
+      2,
+      66
+    ],
+    [
+      2,
+      67
+    ],
+    [
+      2,
+      68
+    ],
+    [
+      2,
+      69
+    ],
+    [
+      3,
+      61
+    ],
+    [
+      4,
       31
     ],
     [
-      13,
+      4,
       32
     ],
     [
-      13,
+      4,
       33
     ],
     [
-      13,
+      4,
       34
     ],
     [
-      13,
+      4,
       35
     ],
     [
-      13,
-      36
-    ],
-    [
-      13,
-      37
-    ],
-    [
-      13,
-      45
-    ],
-    [
-      13,
-      47
-    ],
-    [
-      13,
-      51
-    ],
-    [
-      13,
-      53
-    ],
-    [
-      13,
-      55
-    ],
-    [
-      38,
-      15
-    ],
-    [
-      38,
-      16
-    ],
-    [
-      38,
-      17
-    ],
-    [
-      38,
-      18
-    ],
-    [
-      38,
-      19
-    ],
-    [
-      38,
-      20
-    ],
-    [
-      38,
-      21
-    ],
-    [
-      38,
-      22
-    ],
-    [
-      38,
-      23
-    ],
-    [
-      38,
-      24
-    ],
-    [
-      38,
-      25
-    ],
-    [
-      42,
-      10
-    ],
-    [
-      43,
-      11
-    ],
-    [
-      50,
-      44
-    ],
-    [
-      50,
+      4,
       46
     ],
     [
-      52,
+      5,
+      36
+    ],
+    [
+      5,
+      37
+    ],
+    [
+      5,
+      38
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      6,
+      40
+    ],
+    [
+      6,
+      41
+    ],
+    [
+      6,
+      42
+    ],
+    [
+      6,
+      43
+    ],
+    [
+      6,
+      44
+    ],
+    [
+      6,
+      45
+    ],
+    [
+      6,
+      52
+    ],
+    [
+      6,
+      53
+    ],
+    [
+      6,
+      57
+    ],
+    [
+      6,
+      58
+    ],
+    [
+      6,
+      62
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      60,
+      16
+    ],
+    [
+      60,
+      17
+    ],
+    [
+      60,
+      18
+    ],
+    [
+      60,
+      19
+    ],
+    [
+      60,
+      20
+    ],
+    [
+      60,
+      21
+    ],
+    [
+      60,
+      22
+    ],
+    [
+      60,
+      23
+    ],
+    [
+      60,
+      24
+    ],
+    [
+      60,
+      25
+    ],
+    [
+      60,
+      26
+    ],
+    [
+      64,
+      63
+    ],
+    [
+      65,
+      54
+    ],
+    [
+      65,
+      55
+    ],
+    [
+      66,
+      56
+    ],
+    [
+      66,
+      59
+    ],
+    [
+      67,
       48
     ],
     [
-      52,
+      67,
       49
     ],
     [
-      54,
+      68,
+      50
+    ],
+    [
+      68,
+      51
+    ],
+    [
+      69,
       39
     ],
     [
-      54,
-      40
+      69,
+      47
     ]
   ]
 }
