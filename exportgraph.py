@@ -46,8 +46,14 @@ import json
 import sqlite3
 import sys
 
-# FileState values of the STATIC role, see stepup/core/enums.py.
-STATIC_FILE_STATES = (12, 13, 14)
+from stepup.core.enums import FileState
+
+STATIC_FILE_STATES = (
+    FileState.UNCONFIRMED.value,
+    FileState.MISSING.value,
+    FileState.CONFIRMED.value,
+)
+VOLATILE_STATE = FileState.VOLATILE.value
 
 # Attached steps, attached files (except static files that no attached step uses),
 # and attached static trees that create at least one of these files.
@@ -63,6 +69,7 @@ WITH kept_file(i, is_static) AS (
                 WHERE dependency.source = node.i AND NOT sink.detached
             )
         )
+        AND file.state != {VOLATILE_STATE}
 )
 SELECT node.i, node.kind, node.label, IFNULL(kept_file.is_static, FALSE)
 FROM node LEFT JOIN kept_file ON kept_file.i = node.i

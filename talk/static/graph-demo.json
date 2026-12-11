@@ -26,7 +26,7 @@
     },
     {
       "class": "static_file",
-      "label": "report.typ"
+      "label": "report.tex"
     },
     {
       "class": "step",
@@ -34,7 +34,7 @@
     },
     {
       "class": "built_file",
-      "label": "petals.svg"
+      "label": "petals.pdf"
     },
     {
       "class": "step",
@@ -42,11 +42,19 @@
     },
     {
       "class": "built_file",
-      "label": "sepals.svg"
+      "label": "sepals.pdf"
     },
     {
       "class": "step",
-      "label": "sr-compile-typst report.typ report.pdf"
+      "label": "sr-compile-latex report.tex"
+    },
+    {
+      "class": "built_file",
+      "label": "report.aux"
+    },
+    {
+      "class": "built_file",
+      "label": "report.fls"
     },
     {
       "class": "built_file",
@@ -97,6 +105,14 @@
     [
       11,
       12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
     ]
   ],
   "provenance": [
@@ -147,6 +163,14 @@
     [
       11,
       12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
     ]
   ]
 }

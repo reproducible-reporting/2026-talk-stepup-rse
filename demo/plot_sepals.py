@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 df = pd.read_csv("iris.csv")
-fig, axs = plt.subplots(1, 2, figsize=(6, 3))
+fig, axs = plt.subplots(1, 2, figsize=(5, 2.5), tight_layout=True)
 columns = ["sepal_length", "sepal_width"]
 for ax, column in zip(axs, columns, strict=True):
     groups = df.groupby("species")[column]
@@ -17,4 +17,4 @@ for ax, column in zip(axs, columns, strict=True):
         # notch=True,
     )
     ax.set_ylabel(f"{column} [cm]")
-fig.savefig("sepals.svg")
+fig.savefig("sepals.pdf")

@@ -620,12 +620,12 @@
 ]
 
 #slide[
-  #place(top+left, image("output/graph-demo-dep.svg"))
+  #place(top+left, dy: 1cm, image("output/graph-demo-dep.svg"))
   *Dependency graph* of the Iris demo
 ]
 
 #slide[
-  #place(top+left, image("output/graph-demo-prov.svg"))
+  #place(top+left, dy: 1cm, image("output/graph-demo-prov.svg"))
   *Provenance graph* of the Iris demo
 ]
 
@@ -657,21 +657,16 @@
 
   - `plan.py` $~$ 200 lines
 
+    - 641 files
+
+    - 232 steps
+
   - Outside StepUp: molecular dynamics simulations (many CPU years)
 ]
 
 #slide[
-  #place(top+left, image("output/graph-paper-dep.svg", width: 100%))
-  *Dependency graph* of the JCTC paper
-
-  641 files
-
-  232 steps
-]
-
-#slide[
-  #place(top+left, image("output/graph-paper-prov.svg", width: 100%))
-  *Provenance graph* of the JCTC paper
+  #image("output/graph-paper-dep.svg", width: 100%)
+  #place(top+left)[*Dependency graph* of the article]
 ]
 
 #slide(animation: {

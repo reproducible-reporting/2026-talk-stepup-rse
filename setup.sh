@@ -22,16 +22,20 @@ export UV_PYTHON_INSTALL_DIR=.venv/uv-python
 # Create the shell.sh script
 cat > shell.sh << EOF
 #!/usr/bin/env bash
-export PYTHONNOUSERSITE=1
 export PROJECT_ROOT=$PWD
-
-# Python settings
-source .venv/bin/activate
-
-# Typst settings
 export UGENTISH="\${PROJECT_ROOT}/ugentish"
+
+# StepUp
 export STEPUP_PATH_FILTER="+\${UGENTISH}/"
+
+# Typst
 export TYPST_PACKAGE_PATH="\${UGENTISH}/typst/packages"
+
+# Python
+export PYTHONNOUSERSITE=1
+source .venv/bin/activate
+export MATPLOTLIBRC="\${UGENTISH}/matplotlib/matplotlibrc"
+
 
 $SHELL -i
 EOF

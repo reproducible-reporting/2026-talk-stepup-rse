@@ -11,12 +11,10 @@ edge_color = "0.0"
 edge_width = 0.25
 edge_alpha = 0.30
 arrow_size = 0
-# Fade the edges from shared modules and matplotlibrc, which are used by many steps.
-shared_out_degree = 20
-shared_alpha = 0.08
+
 highlight = [
-    "uploads/article.pdf",
-    { node = "uploads/article-diff.pdf", side = "left" },
+    { node = "uploads/article.pdf", side = "left" },
+    "uploads/article-diff.pdf",
     "uploads/article.zip",
     "uploads/cover.pdf",
     { node = "uploads/reply.pdf", side = "left" },

@@ -3,5 +3,3 @@
 
 edge_alpha = 0.35
 edge_color = "0.0"
-stagger_fanin = 2
-stagger = 2

@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 df = pd.read_csv("iris.csv")
-fig, ax = plt.subplots(figsize=(4, 3))
+fig, ax = plt.subplots(figsize=(4, 2.5), tight_layout=True)
 for species, group in df.groupby("species"):
     ax.scatter(
         group["petal_length"],
@@ -18,4 +18,4 @@ for species, group in df.groupby("species"):
 ax.set_xlabel("Petal length [cm]")
 ax.set_ylabel("Petal width [cm]")
 ax.legend()
-fig.savefig("petals.svg")
+fig.savefig("petals.pdf")

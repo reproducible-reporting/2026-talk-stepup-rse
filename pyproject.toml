@@ -15,7 +15,6 @@ dependencies = [
     "stepup-report>=4.3.1",
     "pandas>=3.0.5",
     "networkx>=3.7",
-    "pydot>=4.0.1",
 ]
 requires-python = ">=3.14"
 
