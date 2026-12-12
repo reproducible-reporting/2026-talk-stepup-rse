@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
 # SPDX-License-Identifier: CC-BY-4.0
 
+seed = 2
 stagger_degree = 10.0
 
 # Step labels must match the full command in the JSON file, including whitespace.
@@ -12,10 +13,12 @@ highlight = [
     {node = "./plan.py", side = "left"},
     {node = "slides.typ", side = "left"},
     {node = "static/goose.svg", side = "right"},
-    {node = '''static/split-svg.py run '{"inp": ["static/goose.svg"]}'''', text = "./split-svg.py", side = "right"},
-    {node = '''static/draw-graph.py run '{"inp": ["output/graph-demo.json", "static/graph-demo.toml"]}'''', text = "5 × ./draw-graph.py", side = "left"},
+    {node = '''static/split-svg.py run '{"inp": ["static/goose.svg"]}'''', text = "./split-svg.py", side = "left"},
+    {node = '''static/draw-graph.py run '{"inp": ["output/graph-demo.json", "static/graph-demo.toml"]}'''', text = "5 × ./draw-graph.py", side = "right"},
     {node = "sr-compile-typst slides.typ handout.pdf --root=../", text = "sr-compile-typst", side = "right"},
     {node = "sr-compile-typst slides.typ slides.html --root=../", text = "sr-compile-typst", side = "left"},
     {node = "handout.pdf", side = "right"},
     {node = "slides.html", side = "left"},
+    {node = "../demo/.stepup/graph.db", text = "demo/.stepup/graph.db"},
+    {node = "output/graph-demo.json", text = "graph-demo.json"},
 ]

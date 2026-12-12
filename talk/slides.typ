@@ -5,9 +5,10 @@
 #import "@preview/suiji:0.5.1": *
 #import "@ugentish/animo-ugentish:0.1.0": *
 #import "@preview/cetz:0.5.0"
+#import "@preview/zebra:0.1.0": qrcode
 
 #show: animo-ugentish.with(
-  short: "Rerun, Don't Redo",
+  short: "StepUp: Rerun, Don't Redo",
   logos: grid(
     columns: (auto, auto, auto, 1fr),
     align: left + bottom,
@@ -24,13 +25,22 @@
     Rerun, Don't Redo:\
     #text(size: 0.7em)[Executable Publications and Datasets with StepUp]
   ],
-  subtitle: [Research Software Engineering day (4th edition)],
-  authors: [
-    #underline[Toon Verstraelen],
-    Robbe Bohy,
-    August Mortier
+  subtitle: [
+    Research Software Engineering day (4th edition) \
+    15 December 2026 -- Ghent, Belgium
   ],
-  note: [15 December 2026 -- Ghent, Belgium]
+  authors: [
+    #underline[Toon Verstraelen] #super[⬣]#h(0.2cm)
+    Robbe Bohy #super[⬣]#h(0.2cm)
+    August Mortier #super[*+*]#h(0.2cm)
+    Simon De Cock #super[⬣]#h(0.2cm)
+    Kendrick Di Piro #super[⬣]#h(0.2cm)
+    Jelle Vekeman #super[*+*]#h(0.2cm)
+
+    #super[⬣] Center for Molecular Modeling (CMM), Ghent University \
+    #super[*+*] Modelling and Simulation in Chemistry (MOSAIC), University of Antwerp
+  ],
+  note: []
 )
 
 #let goose-layers = (
@@ -105,11 +115,12 @@
   #place(dx: 4cm, image("static/goose2.svg"))
 ]
 
-#slide[
+#slide(background: ink)[
+  #set text(fill: white, size: 2em)
   #align(center+horizon)[
-    #text(size: 2em)[So,] \
-    #text(size: 6em)[*what*] \
-    #text(size: 2em)[should we be doing?]
+    So, \
+    #text(size: 3em)[*what*] \
+    should we be doing?
   ]
 ]
 
@@ -124,6 +135,14 @@
   #align(center, tag("img", image("static/dataflow1.svg", height: 0.8*deck-height), wrap: box))
 ]
 
+#let numpan(num, uc, lc, content) = {
+  box(width: 12cm, height: 6cm, radius: 1cm, fill: lc)[
+    #place(top+center, dy: 0.6cm, text(fill: white, weight: "bold", size: 2em, num))
+    #show strong: set text(fill: uc)
+    #place(center + horizon, dy: 0.2cm, content)
+  ]
+}
+
 #slide(
   animation: {
     import anim: *
@@ -132,94 +151,54 @@
     sub(reveal("4"))
   }
 )[
-  = What to do
-
-  #let mynum(i) = {
-    box(fill: ugc.blue, inset: 0.3em, text(fill: white, weight: "bold",  numbering("1.", i)))
-    h(0.5em)
-  }
-  #let myhi(s) = {
-    text(fill: ugt.blue, weight: "bold", s)
-  }
-
-  #align(center)[
-    #v(1fr)
-
-    #mynum(1) #myhi[Record] this workflow
-
-    #v(1fr)
-
-    #tag("2")[
-      #mynum(2) Share and build the workflow #myhi[while authoring]
-    ]
-
-    #v(1fr)
-
-    #tag("3")[
-      #mynum(3) Publish the workflow #myhi[alongside the article]
-    ]
-
-    #v(1fr)
-
-    #tag("4")[
-      #mynum(4) Make the workflow #myhi[executable] and #myhi[reusable]
-    ]
-
-    #v(1fr)
-  ]
+  = What to do?
+  #place(center+horizon, dy: 0.5cm, grid(
+    columns: (auto, auto),
+    gutter: 1cm,
+    numpan("1", ugc.blue, ugl.blue)[
+      *Record* this workflow
+    ],
+    tag("2", numpan("2", ugc.blue, ugl.blue)[
+      Make the workflow \
+      *executable* and *reusable*
+    ]),
+    tag("3", numpan("3", ugc.blue, ugl.blue)[
+      Share and build the \
+      workflow *while authoring*
+    ]),
+    tag("4", numpan("4", ugc.blue, ugl.blue)[
+      Publish the workflow \
+      *alongside the article*
+    ]),
+  ))
 ]
 
 #slide(
   animation: {
     import anim: *
-    sub(reveal("2"))
-    sub(reveal("3"))
-    sub(reveal("4"))
+    sub(reveal("b"))
+    sub(reveal("c"))
+    sub(reveal("d"))
   }
 )[
-  = What you gain
-
-  #let mynum(i) = {
-    box(fill: ugc.green, inset: 0.3em, text(fill: white, weight: "bold",  numbering("A.", i)))
-    h(0.5em)
-  }
-  #let myhi(s) = {
-    text(fill: ugt.green, weight: "bold", s)
-  }
-
-  #align(center)[
-    #v(1fr)
-
-    #mynum(1)
-    #myhi[Single source of truth] \
-    One shared workflow while authoring
-
-    #v(1fr)
-
-    #tag("2")[
-      #mynum(2)
-      #myhi[Transparency] \
+  = What do you gain?
+  #place(center+horizon, dy: 0.5cm, grid(
+    columns: (auto, auto),
+    gutter: 1cm,
+    numpan("A", ugc.green, ugl.green)[
+      *Single* source of truth
+    ],
+    tag("b", numpan("B", ugc.green, ugl.green)[
+      *Transparency* \
       Each result is traceable
-    ]
-
-    #v(1fr)
-
-    #tag("3")[
-      #mynum(3)
-      #myhi[Ready for deposit], anytime \
-      The workflow breaks when data is missing
-    ]
-
-    #v(1fr)
-
-    #tag("4")[
-      #mynum(4)
-      #myhi[Incremental development] \
-      Fixing early mistakes is cheap
-    ]
-
-    #v(1fr)
-  ]
+    ]),
+    tag("c", numpan("C", ugc.green, ugl.green)[
+      *Ready for deposit*, anytime \
+    ]),
+    tag("d", numpan("D", ugc.green, ugl.green)[
+      *Incremental* development \
+    ]),
+  ))
 ]
 
 #slide(
@@ -233,224 +212,60 @@
   #align(center, tag("img", image("static/dataflow3.svg", height: 0.8*deck-height), wrap: box))
 ]
 
-#slide[
+#slide(background: ink)[
+  #set text(size: 2em, fill: white)
   #align(center+horizon)[
-    #text(size: 2em)[Sure, but] \
-    #text(size: 6em)[*how*] \
-    #text(size: 2em)[is this supposed to work?]
+    Sure, but \
+    #text(size: 3em)[*how*] \
+    is this supposed to work?
   ]
 ]
 
-// Jupyter Slide
-
-#let playbutton() = box(
-  inset: (right: 2mm),
-  polygon(fill: white, (0cm, 0cm), (0.5cm, 0.3cm), (0cm, 0.6cm)),
-)
-
-#let showjupy(nblock: 5, play: false) = {
-  let rng = gen-rng-f(2)
-  let height-cm = 0
-  block(width: 100%, align(center, {
-    box(stroke: 0.5mm, inset: 3mm, height: 20cm, grid(
-      columns: 1,
-      align: center + horizon,
-      gutter: 3mm,
-      ..for iblock in range(0, nblock) {
-        let is-code = calc.rem(iblock, 2) == 0
-        let cell_color = if is-code { ugc.brown } else { ugc.gray }
-        (rng, height-cm) = uniform-f(rng, low: 1, high: 3)
-
-        (
-          rect(
-            width: 10cm,
-            height: height-cm * 1cm,
-            fill: cell_color,
-            if is-code [
-              #if play { playbutton() }
-              #text(size: 24pt, fill: white)[Code]
-            ] else [
-              #text(size: 24pt, fill: white)[Prose]
-            ],
-          ),
-        )
-      },
-    ))
-  }))
-}
-
-#slide(animation: {
-  import anim: *
-  sub(handout: true, replace("nb", showjupy(play: true)))
-  sub(reveal("name"))
-  sub(
-    handout: true,
-    hide("name"),
-    replace("nb", showjupy(play: true)),
-    reveal("overlay"),
-    reveal("order"),
-    reveal("order-box"),
-  )
-  sub(
-    hide("order"),
-    replace("nb", showjupy(nblock: 6, play: true)),
-    hide("overlay"),
-  )
-  sub(replace("nb", showjupy(nblock: 7, play: true)))
-  sub(
-    replace("nb", showjupy(nblock: 8, play: true)),
-    reveal("scope-box")
-  )
-
-  sub(
-    reveal("reuse-box"),
-    reveal("overlay"),
-  )
-  sub(reveal("git-box"))
-  sub(reveal("marimo"))
-})[
-  = Jupyter notebooks
-
-  #tag("nb", wrap: block, showjupy())
-  #place(top+left, dx: 10cm, dy: 1cm,
-    tag("overlay")[
-      #rect(fill: white.transparentize(50%), width: 11cm, height: 20cm)
+#slide(
+  background: image("static/toolbox.svg"),
+  animation: {
+    import anim: *
+    sub(reveal("data"))
+    sub(reveal("plot"))
+    sub(reveal("auth"))
+    sub(reveal("part", delay: 0.2), hide("data"), hide("plot"), hide("auth"))
+    sub(reveal("exch"))
+  }
+)[
+  #place(center + horizon, dy: 2.5cm)[
+    #tag("data")[
+      *Data analysis:* Jupyter notebooks or scripts (R, Python, ...), Excel, ...
     ]
-  )
 
-  #place(top + left, dx: 25cm, dy: 5cm, tag("name")[
-    *JupyterHub*
-  ])
-  #place(top + left, dx: 2cm, dy: 6.5cm, tag("name")[
-    *Kaggle*
-  ])
-  #place(top + left, dx: 25cm, dy: 8cm, tag("name")[
-    *Google Colab*
-  ])
-  #place(top + left, dx: 2cm, dy: 9.5cm, tag("name")[
-    *GitHub*
-  ])
-  #place(top + left, dx: 25cm, dy: 11cm, tag("name")[
-    ...
-  ])
+    #tag("plot")[
+      *Visualization:* matplotlib, Blender, Excel, Illustrator, Inkscape, ...
+    ]
 
-  #place(center + top, dy: 2.6cm, tag("order", cetz.canvas({
-    import cetz.draw: *
-    line(
-      (-3, 3.5),
-      (-3, 13.5),
-      stroke: 3mm + ugc.red,
-      mark: (pos: 0.5, end: ">", fill: ugc.red, width: 9mm, length: 9mm),
+    #tag("auth")[
+      *Authoring:* Latex, Word, OpenOffice, Typst, ...
+
+      ...
+    ]
+  ]
+
+  #place(center + horizon, dy: 2.5cm)[
+    #set text(size: 1.3em)
+    #set par(leading: 1.0em)
+    #grid(
+      columns: (1fr, 1fr),
+      gutter: 1cm,
+      tag("part")[
+        Each tool \
+        #text(fill: ugc.red)[*_is part of_*] \
+        the workflow.
+      ],
+      tag("exch")[
+         Data flow, \
+         #text(fill: ugc.red)[*_i.e. the arrows_,*] \
+         is often manual.
+      ]
     )
-    line(
-      (3, 13),
-      (3, 7),
-      stroke: 3mm + ugc.red,
-      mark: (pos: 0.5, end: ">", fill: ugc.red, width: 9mm, length: 9mm),
-    )
-  })))
-
-  #place(top+left, dx: 0.5cm, dy: 2cm,
-    tag("order-box", box(fill: ugl.red, inset: 1em, width: 9cm,
-      align(center, text(fill: ugt.red)[
-        *(1) Execution order* \
-        not enforced
-      ])
-    ))
-  )
-
-  #place(top+left, dx: 0.5cm, dy: 7cm,
-    tag("scope-box", box(fill: ugc.red, inset: 1em, width: 9cm,
-      align(center, text(fill: white)[
-        *(2) Limited scope:* \
-        logic constrained \
-        to one document
-      ])
-    ))
-  )
-
-  #place(top+left, dx: 21.5cm, dy: 2cm,
-    tag("reuse-box", box(fill: ugl.red, inset: 1em, width: 9cm,
-      align(center, text(fill: ugt.red)[
-        *(3) Limited reuse:* \
-        mainly copy-paste
-      ])
-    ))
-  )
-
-  #place(top+left, dx: 21.5cm, dy: 7cm,
-    tag("git-box", box(fill: ugl.red, inset: 1em, width: 9cm,
-      align(center, text(fill: ugt.red)[
-        *(4) Impractical version control*
-        due to JSON format
-      ])
-    ))
-  )
-
-  #place(top+left, dx: 0.5cm, dy: 13cm,
-    tag("marimo", box(fill: ugl.green, stroke: ugc.green + 1mm, inset: 1em, width: 30cm,
-      align(center, text(fill: black)[
-        *Notable improvement:*
-        marimo notebooks (fixes 1, 3 & 4)
-      ])
-    ))
-  )
-]
-
-#slide(animation: {
-  import anim: *
-  sub(reveal("util"))
-  sub(reveal("infra"))
-  sub(reveal("dep"))
-})[
-  = Shopping list
-  #v(1em)
-  #let details(it) = {text(fill: luma(60%), it)}
-  #grid(
-    columns: (auto, auto),
-    gutter: deck-margin,
-    tag("util", box(stroke: ugc.purple+1mm, width: 100%, height: 13.5cm, inset: 1em)[
-      == Utilities
-      #v(0.5em)
-
-      #list(
-        marker: square(stroke: 0.5mm, height: 0.8em, inset: 0em)[✔],
-        tight: false,
-        [Document #underline[typesetting]],
-        [
-          #underline[Computational environment:] \
-          #details[scripts, simulations, data analysis, ...]
-        ],
-        [
-          #underline[Data exchange:]
-          #details[archival, remote storage, repositories, ...]
-        ],
-        [
-          #underline[Auxiliaries:]
-          #details[file conversion, bibliography database, ...]
-        ],
-      )
-    ]),
-    tag("infra", box(stroke: ugc.brown+1mm, width: 100%, height: 13.5cm, inset: 1em)[
-      == Infrastructure
-      #v(0.5em)
-      #place(top+left, dx: -0.4cm, dy: 3cm,
-        tag("dep", rect(fill: ugc.yellow.transparentize(50%), width: 12cm, height: 2.5cm))
-      )
-      #list(
-        marker: square(stroke: 0.5mm, height: 0.8em, inset: 0em)[✔],
-        tight: false,
-        [
-          #underline[Version control:]
-          Git
-        ],
-        [
-          #underline[Dependency tracking:] \
-          #details[fix order, parallel execution]
-        ],
-      )
-    ]),
-  )
+  ]
 ]
 
 #slide(animation: {
@@ -505,11 +320,13 @@
 #slide(animation: {
   import anim: *
   sub(reveal("build-graph"))
-  sub(reveal("exec"))
-  sub(handout: true,reveal("build-exec"))
-  sub(hide("exec"), reveal("flex"))
-  sub(handout: true, reveal("build-flex"))
-  sub(hide("flex"), reveal("gap"))
+
+  sub(reveal("flex"))
+  sub(handout: true,reveal("build-flex"))
+  sub(hide("flex"), reveal("exec"))
+  sub(handout: true, reveal("build-exec"))
+  sub(hide("exec"), reveal("gap"))
+
   sub(reveal("why"))
   sub(reveal("stepup"))
 })[
@@ -530,10 +347,11 @@
   )
 
   #let sidebyside(category, left, right) = {
+    set text(size: 1.1em)
     grid(
       columns: (1fr, 2cm, 1fr),
       align: center + horizon,
-      row-gutter: 1.5cm,
+      row-gutter: 1.0cm,
       grid.cell(colspan: 3)[
         #box(height: 0.6em, line(length: 3cm))
         #h(0.5em)
@@ -548,37 +366,35 @@
   }
 
   #v(2em)
-  #place(tag("exec", sidebyside(
-    [*Execution mode*],
-    [
-      #text(fill: ugc.gray)[(more)]
-      #text(fill: ugc.red, weight: "bold")[Single-shot]
-
-      Changes? \ $=>$ Rerun entire workflow.
-    ],
-    tag("build-exec")[
-      #text(fill: ugc.gray)[(more)]
-      #text(fill: ugc.green, weight: "bold")[Incremental]
-
-      Changes? \ $=>$ Rerun only affected steps.
-    ],
-  )))
-
   #place(tag("flex", sidebyside(
     [*Flexibility*],
     [
       #text(fill: ugc.gray)[(more)]
       #text(fill: ugc.green, weight: "bold")[Dynamic]
 
-      Workflow determined on the fly, \
-      based on earlier results
+      Determined on the fly
     ],
     tag("build-flex")[
       #text(fill: ugc.gray)[(more)]
       #text(fill: ugc.red, weight: "bold")[Static]
 
-      Workflow determined a priori, \
-      then executed as a whole
+      Generated upfront
+    ],
+  )))
+
+  #place(tag("exec", sidebyside(
+    [*Execution*],
+    [
+      #text(fill: ugc.gray)[(more)]
+      #text(fill: ugc.brown, weight: "bold")[Single-shot]
+
+      Changes? \ $=>$ Rerun entire workflow.
+    ],
+    tag("build-exec")[
+      #text(fill: ugc.gray)[(more)]
+      #text(fill: ugc.teal, weight: "bold")[Incremental]
+
+      Changes? \ $=>$ Rerun only affected steps.
     ],
   )))
 
@@ -586,28 +402,38 @@
     #set text(size: 36pt)
     #set par(leading: 1.2em)
     #set align(center)
-    #tag("gap", wrap: block)[
-      The gap =
-      #text(fill: ugc.green)[*dynamic*]
-      \+
-      #text(fill: ugc.teal)[*incremental*]
-    ]
-    #tag("why", wrap: block)[
-      Publication workflow =
-      #text(fill: ugc.green)[*emergent*]
-      \+
-      #text(fill: ugc.teal)[*iterative*]
-    ]
-    #tag("stepup", wrap: block)[
-      *StepUp fills this gap*
-    ]
+    #grid(
+      columns: (1fr, auto, 1fr),
+      row-gutter: 1cm,
+      column-gutter: 0.5cm,
+      align: (right, center, left),
+      tag("gap")[The gap],
+      tag("gap")[=],
+      tag("gap")[
+        #text(fill: ugc.green)[*Dynamic*]
+        \+
+        #text(fill: ugc.teal)[*Incremental*]
+      ],
+      tag("why")[Publication workflow],
+      tag("why")[=],
+      tag("why")[
+        #text(fill: ugc.green)[*Emergent*]
+        \+
+        #text(fill: ugc.teal)[*Iterative*]
+      ],
+      grid.cell(colspan: 3, align: center, tag("stepup")[
+        *StepUp fills this gap*
+      ])
+    )
   ]
 ]
 
-#slide[
+#slide(background: ink)[
+  #set text(size: 2em, fill: white)
   #align(center+horizon)[
-    #text(size: 2em)[Talk is cheap. \ Show me the] \
-    #text(size: 6em)[*demo*.]
+    Talk is cheap. \
+    Show me the \
+    #text(size: 3em)[*demo*.]
   ]
 ]
 
@@ -649,11 +475,13 @@
   #place(top+left)[*Dependency graph* of a Tier-1 application benchmark]
 ]
 
+/*
 #slide[
   #v(0.5cm)
   #image("output/graph-macebench-prov.svg", width: 100%)
   #place(top+left)[*Provenance graph* of a Tier-1 application benchmark]
 ]
+*/
 
 #slide[
   #v(0.5cm)
@@ -661,24 +489,28 @@
   #place(top+left)[*Dependency graph* of the ACID dataset]
 ]
 
+/*
 #slide[
   #v(0.5cm)
   #image("output/graph-acid-prov.svg", width: 100%)
   #place(top+left)[*Provenance graph* of the ACID dataset]
 ]
+*/
 
 #slide[
   = Recent article
 
   G. Toraman, D. Fauconnier, T. Verstraelen \
-  J. Chem. Theory Comput. 2026, 22 (15), 7496–7511, \
+  _J. Chem. Theory Comput._ *2026*, 22 (15), 7496–7511, \
   https://doi.org/10.1021/acs.jctc.6c00506
+
+  #v(1em)
 
   - `plan.py` $~$ 200 lines
 
-    - 641 files
+  - 641 files
 
-    - 232 steps
+  - 232 steps
 
   - Outside StepUp: molecular dynamics simulations (many CPU years)
 ]
@@ -688,30 +520,66 @@
   #place(top+left)[*Dependency graph* of the article]
 ]
 
+/*
 #slide[
   #image("output/graph-paper-prov.svg", width: 100%)
   #place(top+left)[*Provenance graph* of the article]
 ]
+*/
 
-#slide(animation: {
-  import anim: *
-  sub(reveal("cont"), pan(dy: 0.5cm))
-  sub(reveal("record"), pan(dy: 1cm))
-  sub(reveal("stepup"), pan(dy: 1.5cm))
-})[
+#let dark = luma(50%)
+
+#slide(
+  background: ink,
+  animation: {
+    import anim: *
+    sub(
+      hide("summary"),
+      reveal("cont"), pan(dy: 2.5cm)
+    )
+    sub(reveal("record"), pan(dy: 3cm))
+    sub(reveal("stepup"), pan(dy: 3.5cm))
+    sub(
+      reveal("qr"),
+      apply("summary", text.with(fill: dark)),
+      apply("cont", text.with(fill: dark)),
+      apply("record", text.with(fill: dark)),
+      apply("stepup", text.with(fill: dark)),
+    )
+  }
+)[
   #set align(center)
+  #set text(fill: white)
 
-  #v(5cm)
-  = Summary
+  #let qrlink(url) = link(url, qrcode(url, fill: white, width: 5em))
 
-  #set text(size: 32pt)
+  #place(bottom+center, dy: 6.5cm, tag("qr", grid(
+    columns: (8em, 1fr, 8em),
+    gutter: 1em,
+    align: center,
+    [
+      #qrlink("https://reproducible-reporting.github.io/stepup-core/")
 
-  #v(1.5cm)
-  #tag("cont")[Continuous data management]
+      Documentation
+    ],
+    [],
+    [
+      #qrlink("https://github.com/reproducible-reporting/2026-talk-stepup-rse")
 
-  #v(1cm)
-  #tag("record")[Record the workflow]
+      Slides on GitHub
+    ],
+  )))
+  #[
+    #v(2em)
+    #set text(size: 1.7em)
 
-  #v(1cm)
-  #tag("stepup")[StepUp]
+    #v(2em)
+    #text(size: 2em, tag("summary")[*Summary*])
+
+    #tag("cont")[Continuous data management]
+
+    #tag("record")[Record your workflow]
+
+    #tag("stepup")[StepUp]
+  ]
 ]

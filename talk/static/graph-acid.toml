@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
 # SPDX-License-Identifier: CC-BY-4.0
 
+seed = 0
 stagger_degree = 20.0
 
 # Step labels must match the full command in the JSON file, including whitespace.

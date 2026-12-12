@@ -69,7 +69,7 @@
      id="layer1"
      transform="translate(10.812759,3.8409096)">
     <circle
-       style="fill:#ffd200;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#ccced1;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="path1"
        cx="-2.6127594"
        cy="4.3590903"
@@ -86,7 +86,7 @@
          y="6.8584437"
          id="tspan2">F1</tspan></text>
     <circle
-       style="fill:#ffd200;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#ccced1;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle3"
        cx="-2.3905072"
        cy="35.534531"
@@ -103,7 +103,7 @@
          y="38.033886"
          id="tspan3">F2</tspan></text>
     <circle
-       style="fill:#ffd200;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#ccced1;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle5"
        cx="60.96019"
        cy="4.3590903"
@@ -120,7 +120,7 @@
          y="6.8127265"
          id="tspan5">F3</tspan></text>
     <circle
-       style="fill:#ffd200;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#ccced1;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle7"
        cx="64.782021"
        cy="31.547419"
@@ -137,7 +137,7 @@
          y="34.001057"
          id="tspan7">F5</tspan></text>
     <circle
-       style="fill:#ffd200;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#ccced1;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle8"
        cx="112.58724"
        cy="8.8040905"
@@ -174,7 +174,7 @@
        id="path24"
        sodipodi:nodetypes="cc" />
     <circle
-       style="fill:#1e64c8;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#4a4d52;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="path1-2"
        cx="96.211823"
        cy="39.159092"
@@ -191,7 +191,7 @@
          x="110.73285"
          y="41.687904">= step</tspan></text>
     <circle
-       style="fill:#ffd200;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#ccced1;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle2"
        cx="96.211823"
        cy="30.290684"
@@ -208,7 +208,7 @@
          x="109.13857"
          y="32.915146">= file</tspan></text>
     <circle
-       style="fill:#1e64c8;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#4a4d52;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle1"
        cx="23.171127"
        cy="4.3590961"
@@ -225,7 +225,7 @@
          y="6.8584571"
          id="tspan1">S1</tspan></text>
     <circle
-       style="fill:#1e64c8;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#4a4d52;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle19"
        cx="23.348925"
        cy="20.858255"
@@ -242,7 +242,7 @@
          y="23.357615"
          id="tspan19">S2</tspan></text>
     <circle
-       style="fill:#1e64c8;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#4a4d52;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle20"
        cx="34.954052"
        cy="35.534531"
@@ -259,7 +259,7 @@
          y="38.033894"
          id="tspan20">S3</tspan></text>
     <circle
-       style="fill:#1e64c8;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#4a4d52;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle22"
        cx="86.803345"
        cy="8.8040905"
@@ -296,7 +296,7 @@
        id="path32"
        sodipodi:nodetypes="cc" />
     <circle
-       style="fill:#ffd200;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
+       style="fill:#ccced1;stroke:none;stroke-width:3.47737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none"
        id="circle4"
        cx="47.767521"
        cy="18.211395"

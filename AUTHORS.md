@@ -8,6 +8,9 @@ SPDX-License-Identifier: CC-BY-4.0
 - Toon Verstraelen <Toon.Verstraelen@UGent.be> `CMM`
 - Robbe Bohy <Robbe.Bohy@UGent.be> `CMM`
 - August Rogier <August.Rogier@uantwerpen.be> `MOSAIC`
+- Simon De Cock <simodcoc.DeCock@UGent.be> `CMM`
+- Kendrick Di Piro <Kendrick.DiPiro@UGent.be> `CMM`
+- Jelle Vekeman <Jelle.Vekeman@uantwerpen.be> `MOSAIC`
 
 ## Affiliations
 

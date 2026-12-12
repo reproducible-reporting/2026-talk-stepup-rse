@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
 # SPDX-License-Identifier: CC-BY-4.0
 
+seed = 4
+
 # Step labels must match the full command in the JSON file, including whitespace.
 highlight = [
     {node = "plan.py", side = "left"},
@@ -11,12 +13,8 @@ highlight = [
     {node = "sq-sbatch-and-wait  # wd=2_gpus", text = "2 GPUs"},
     {node = "sq-sbatch-and-wait  # wd=4_gpus", text = "4 GPUs"},
     {node = "sq-sbatch-and-wait  # wd=8_gpus", text = "8 GPUs"},
-    {node = "1_gpus/MACE.model", side = "above"},
-    {node = "1_gpus/slurmjob.out", side = "above"},
     {node = "scripts/process_gpu.py --number_of_nodes 1 1 1 1 --number_of_cores 24 48 96 192 --number_of_gpus 1 2 4 8 --carbontracking", text = "./process_gpu.py"},
-    {node = "bm_gpu.csv", side = "left"},
-    "cbn_gpu.csv",
+    {node = "cbn_gpu.csv", side = "left"},
     {node = "scripts/plot_gpu.py --title 'Parallel Efficiency Test: MACE - GPU' --highlight --carbontracking", text = "./plot_gpu.py"},
-    {node = "bm_gpu.png", side = "left"},
     "cbn_gpu.png",
 ]

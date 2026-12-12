@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
 # SPDX-License-Identifier: CC-BY-4.0
 
+seed = 2
+
 # Label every node, without enlarging or outlining it.
 highlight_diameter = 0
-highlight_fontsize = 14
 highlight = [
     "plan.py",
     "./plan.py",

@@ -279,6 +279,14 @@
     {
       "class": "step",
       "label": "static/draw-graph.py run '{\"inp\": [\"output/graph-demo.json\", \"static/graph-demo.toml\"]}'"
+    },
+    {
+      "class": "static_file",
+      "label": "static/toolbox.svg"
+    },
+    {
+      "class": "static_file",
+      "label": "logo/uantwerp.svg"
     }
   ],
   "dependency": [
@@ -765,6 +773,22 @@
     [
       69,
       47
+    ],
+    [
+      70,
+      27
+    ],
+    [
+      70,
+      29
+    ],
+    [
+      71,
+      27
+    ],
+    [
+      71,
+      29
     ]
   ],
   "provenance": [
@@ -873,6 +897,10 @@
       38
     ],
     [
+      5,
+      71
+    ],
+    [
       6,
       8
     ],
@@ -947,6 +975,10 @@
     [
       6,
       62
+    ],
+    [
+      6,
+      70
     ],
     [
       27,

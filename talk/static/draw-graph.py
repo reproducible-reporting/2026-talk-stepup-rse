@@ -100,6 +100,10 @@ class Settings:
     # and its edge to or from that node gets a minimal length of one plus that level.
     # Set stagger_degree to 0 to disable staggering altogether.
     stagger_degree: float = 9.0
+    # Dot is deterministic, but its layout depends on the order of the nodes and edges in its input.
+    # A seed other than 0 shuffles this order, which gives a different layout.
+    # Try a few seeds and keep the one with the nicest layout.
+    seed: int = 0
 
     # Drawing, sizes in points
     # ------------------------
@@ -118,7 +122,7 @@ class Settings:
     highlight: tuple[Highlight, ...] = ()
     highlight_diameter: float = 8.0
     highlight_outline_width: float = 1.5
-    highlight_fontsize: float = 11.0
+    highlight_fontsize: float = 14.0
 
     @classmethod
     def from_toml(cls, path_toml: str) -> Settings:
@@ -242,6 +246,12 @@ def dot_layout(graph: nx.DiGraph, settings: Settings) -> tuple[dict, dict, tuple
     # Edges have no arrowheads and are not clipped,
     # so their splines run from center to center, hidden behind the nodes drawn on top.
     minlens = stagger_edges(graph, settings.stagger_degree)
+    node_order = list(graph)
+    edge_order = list(graph.edges)
+    if settings.seed != 0:
+        rng = np.random.default_rng(settings.seed)
+        node_order = [node_order[i] for i in rng.permutation(len(node_order))]
+        edge_order = [edge_order[i] for i in rng.permutation(len(edge_order))]
     lines = [
         "digraph {",
         (
@@ -250,8 +260,8 @@ def dot_layout(graph: nx.DiGraph, settings: Settings) -> tuple[dict, dict, tuple
         ),
         f'node [shape=circle, fixedsize=true, width={settings.node_diameter}, label=""];',
         "edge [arrowhead=none, headclip=false, tailclip=false];",
-        *(f"{node};" for node in graph),
-        *(f"{a} -> {b} [minlen={minlens.get((a, b), 1)}];" for a, b in graph.edges),
+        *(f"{node};" for node in node_order),
+        *(f"{a} -> {b} [minlen={minlens.get((a, b), 1)}];" for a, b in edge_order),
         "}",
     ]
     result = subprocess.run(
@@ -367,7 +377,7 @@ def draw(
             verticalalignment=valign,
             fontsize=settings.highlight_fontsize,
             # A white halo keeps the text readable on top of edges.
-            path_effects=[patheffects.withStroke(linewidth=3, foreground="white")],
+            path_effects=[patheffects.withStroke(linewidth=5, foreground="white")],
             zorder=4,
         )
 
