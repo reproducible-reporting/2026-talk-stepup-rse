@@ -1,8 +1,6 @@
 # SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
 # SPDX-License-Identifier: CC-BY-4.0
 
-seed = 1
-
 # This graph is scaled down to about 8% of its layout to fit the slide,
 # so the default edges and arrowheads would hide the nodes. Instead, edges are thin
 # and translucent (overlapping edges become darker), without arrowheads,
@@ -11,14 +9,35 @@ min_node_diameter = 4
 edge_width = 0.3
 arrow_size = 0
 
-highlight = [
-    { node = "plan.py", side = "left" },
-    { node = "./plan.py", side = "left" },
-    { node = "uploads/article.pdf", side = "left" },
-    { node = "uploads/article-diff.pdf", side = "left" },
-    "uploads/article.zip",
-    { node = "uploads/cover.pdf", side = "left" },
-    { node = "uploads/reply.pdf", side = "left" },
-    "uploads/supp.pdf",
-    "uploads/supp.zip",
-]
+[[highlight]]
+node = "plan.py"
+side = "left"
+
+[[highlight]]
+node = "./plan.py"
+side = "left"
+
+[[highlight]]
+node = "uploads/article.pdf"
+side = "left"
+
+[[highlight]]
+node = "uploads/article-diff.pdf"
+side = "left"
+
+[[highlight]]
+node = "uploads/article.zip"
+
+[[highlight]]
+node = "uploads/cover.pdf"
+side = "left"
+
+[[highlight]]
+node = "uploads/reply.pdf"
+side = "left"
+
+[[highlight]]
+node = "uploads/supp.pdf"
+
+[[highlight]]
+node = "uploads/supp.zip"

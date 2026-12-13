@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
+# SPDX-License-Identifier: CC-BY-4.0
+
+# In node labels, `*` matches any sequence of characters.
+# Groups of similar nodes are labeled with one representative at the edge of the group.
+# Static trees only appear in the provenance graph.
+
+# Compilation of the slides
+
+[[highlight]]
+node = "handout.pdf"
+side = "right"
+
+[[highlight]]
+node = "slides.html"
+side = "left"
+
+[[highlight]]
+node = "sr-compile-typst slides.typ handout.pdf *"
+text = "sr-compile-typst"
+side = "right"
+
+[[highlight]]
+node = "sr-compile-typst slides.typ slides.html *"
+text = "sr-compile-typst"
+side = "left"
+
+[[highlight]]
+node = "slides.typ"
+side = "left"
+
+# Splitting of an SVG into multiple frames
+
+[[highlight]]
+node = "static/split-svg.py work *goose.svg*"
+text = "./split-svg.py"
+side = "left"
+
+[[highlight]]
+node = "static/goose.svg"
+side = "right"
+
+# Graph figures of the Iris demo
+
+[[highlight]]
+node = "output/graph-demo-dep.svg"
+text = "graph-demo-dep.svg"
+side = "left"
+
+[[highlight]]
+node = "static/layout-graph.py work *graph-demo*"
+text = "./layout-graph.py"
+side = "left"
+
+[[highlight]]
+node = "output/graph-demo-layout.json"
+text = "graph-demo-layout.json"
+side = "left"
+
+[[highlight]]
+node = "dot -Tjson0 -o output/graph-demo-layout.json *"
+text = "dot -Tjson0"
+side = "left"
+
+[[highlight]]
+node = "output/graph-demo-layout.dot"
+text = "graph-demo-layout.dot"
+side = "left"
+
+[[highlight]]
+node = "static/draw-graph.py work *graph-demo*"
+text = "./draw-graph.py"
+side = "left"
+
+[[highlight]]
+node = "output/graph-demo.json"
+text = "graph-demo.json"
+side = "left"
+
+[[highlight]]
+node = "static/export-graph.py * output/graph-demo.json"
+text = "./export-graph.py"
+side = "left"
+
+[[highlight]]
+node = "../demo/.stepup/graph.db"
+text = "graph.db (Iris demo)"
+side = "below"
+
+# Workflow definition
+
+[[highlight]]
+node = "./plan.py"
+side = "right"
+
+[[highlight]]
+node = "plan.py"
+side = "right"

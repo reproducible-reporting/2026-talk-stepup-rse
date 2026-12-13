@@ -115,7 +115,7 @@
   #place(dx: 4cm, image("static/goose2.svg"))
 ]
 
-#slide(background: ink)[
+#slide(background: ink, numbered: false)[
   #set text(fill: white, size: 2em)
   #align(center+horizon)[
     So, \
@@ -208,11 +208,11 @@
     sub(replace("img", image("static/dataflow2.svg", height: 0.8*deck-height)))
   }
 )[
-  = Publication workflow
+  = Incremental development
   #align(center, tag("img", image("static/dataflow3.svg", height: 0.8*deck-height), wrap: box))
 ]
 
-#slide(background: ink)[
+#slide(background: ink, numbered: false)[
   #set text(size: 2em, fill: white)
   #align(center+horizon)[
     Sure, but \
@@ -428,7 +428,7 @@
   ]
 ]
 
-#slide(background: ink)[
+#slide(background: ink, numbered: false)[
   #set text(size: 2em, fill: white)
   #align(center+horizon)[
     Talk is cheap. \
@@ -460,13 +460,15 @@
 ]
 
 #slide[
-  #place(top+left, dy: 1cm, image("output/graph-slides-dep.svg", width: 100%))
-  *Dependency graph* of these slides
+  #v(0.5cm)
+  #image("output/graph-slides-dep.svg", width: 100%)
+  #place(top+left)[*Dependency graph* of these slides]
 ]
 
 #slide[
-  #place(top+left, dy: 1cm, image("output/graph-slides-prov.svg", width: 100%))
-  *Provenance graph* of these slides
+  #v(0.5cm)
+  #image("output/graph-slides-prov.svg", width: 100%)
+  #place(top+left)[*Provenance graph* of these slides]
 ]
 
 #slide[
@@ -531,6 +533,7 @@
 
 #slide(
   background: ink,
+  numbered: false,
   animation: {
     import anim: *
     sub(

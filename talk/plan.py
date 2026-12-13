@@ -13,7 +13,7 @@ static(
     "static/",
     "../demo/",
 )
-call("static/split-svg.py", "run", inp="static/goose.svg")
+call("static/split-svg.py", "work", inp="static/goose.svg")
 paths_json = list(glob("static/graph-*.json"))
 run(
     (lambda inp, out: f"static/export-graph.py {inp[0]} {out[0]}"),
@@ -22,7 +22,21 @@ run(
 )
 paths_json.append(Path("output/graph-demo.json"))
 for path_json in paths_json:
-    path_toml = f"static/{path_json.stem}.toml"
-    call("static/draw-graph.py", "run", inp=[path_json, path_toml])
+    # The layout and the drawing have separate settings,
+    # so that changes to the drawing do not trigger a new layout.
+    # layout-graph.py writes the input for dot and defines the step that runs dot.
+    # Hence, it is a planning step.
+    stem = path_json.stem
+    call(
+        "static/layout-graph.py",
+        "work",
+        inp=[path_json, f"static/{stem}-layout.toml"],
+        planning=True,
+    )
+    call(
+        "static/draw-graph.py",
+        "work",
+        inp=[path_json, f"output/{stem}-layout.json", f"static/{stem}-drawing.toml"],
+    )
 compile_typst("slides.typ", "slides.html", path_root="../")
 compile_typst("slides.typ", "handout.pdf", path_root="../")

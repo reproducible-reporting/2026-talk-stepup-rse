@@ -3,18 +3,21 @@
 # SPDX-License-Identifier: CC-BY-4.0
 """Draw the dependency and provenance graphs of a StepUp workflow with shared node positions.
 
-The inputs are a JSON file written by exportgraph.py (in the root of this repository)
-and a TOML file with settings that differ from the defaults in `Settings`,
-e.g. `node_diameter = 0.4` or `highlight = ["report.pdf", {node = "./plan.py", side = "left"}]`.
+The inputs are:
+
+1. a JSON file written by export-graph.py (in the root of this repository),
+2. the JSON output of Graphviz dot, prepared by layout-graph.py, and
+3. a TOML file with settings that differ from the defaults in `Settings`,
+   e.g. `edge_width = 0.3` or `[[highlight]]` tables, see `Highlight`.
+
 The colors are taken from the matplotlibrc of UGentish, which must be set with MATPLOTLIBRC.
-Both graphs use the same layout, computed by Graphviz dot
-for the union of both edge sets, so that the two figures can be alternated on slides.
+Both graphs are drawn with the same layout, computed for the union of both edge sets,
+so that the two figures can be alternated on slides.
 Edges point upwards, from inputs and creators at the bottom to outputs and products at the top.
 """
 
 import json
-import math
-import subprocess
+import re
 import tomllib
 from dataclasses import dataclass, fields, replace
 from difflib import get_close_matches
@@ -43,7 +46,8 @@ COLORS = {
 PROV_ONLY = {"root", "static_tree"}
 
 HIGHLIGHT_OUTLINE_COLOR = "k"
-FIGSIZE = (12, 6.75)
+# Width of the figure, in inches. The height follows from the aspect ratio of the layout.
+FIG_WIDTH = 12.0
 # Margin around the graph, in points.
 MARGIN = 6.0
 
@@ -60,11 +64,17 @@ SIDES = {
 class Highlight:
     """A node drawn with a text label, and with a larger marker if highlight_diameter > 0.
 
-    In the TOML file, a highlight is given as the label of the node,
-    or as a table with the fields below, e.g. `{node = "./plan.py", text = "plan", side = "left"}`.
+    In the TOML file, every highlight is a table with the fields below, e.g.
+
+        [[highlight]]
+        node = "./plan.py"
+        text = "plan"
+        side = "left"
     """
 
     # The label of the node in the exported JSON: a file name or a step command.
+    # A `*` matches any sequence of characters, e.g. "static/draw-graph.py work *".
+    # The pattern should match exactly one node: a warning is printed otherwise.
     node: str
     # The text shown next to the node. If empty, the file name without its directory
     # or the command of the step without its working directory comment is used.
@@ -79,34 +89,11 @@ class Highlight:
 
 @dataclass(frozen=True)
 class Settings:
-    """Settings of one graph. All defaults can be overridden in the TOML file.
+    """Drawing settings of one graph, all sizes in points.
 
-    Sizes in inches affect the layout. Sizes in points only affect the drawing.
+    All defaults can be overridden in the TOML file.
     """
 
-    # Layout
-    # ------
-    # Node diameter in the layout, in inches. The drawn nodes are scaled with the layout
-    # to fill the figure, so their size depends on the size of the graph.
-    node_diameter: float = 0.3
-    # Minimal distance between nodes in the same rank and between ranks, in inches.
-    nodesep: float = 0.08
-    ranksep: float = 0.2
-    # Dot puts all neighbors of a node with many edges in one rank, which makes the graph too wide.
-    # Hence, the inputs and outputs of nodes with many of them are staggered over
-    # ceil(sqrt(degree / stagger_degree)) levels, where degree is the number of inputs
-    # or outputs of the node.
-    # Each of these neighbors gets a level, in turn (restarting for every such node),
-    # and its edge to or from that node gets a minimal length of one plus that level.
-    # Set stagger_degree to 0 to disable staggering altogether.
-    stagger_degree: float = 9.0
-    # Dot is deterministic, but its layout depends on the order of the nodes and edges in its input.
-    # A seed other than 0 shuffles this order, which gives a different layout.
-    # Try a few seeds and keep the one with the nicest layout.
-    seed: int = 0
-
-    # Drawing, sizes in points
-    # ------------------------
     # Nodes smaller than this diameter in the scaled layout are enlarged.
     # This keeps the nodes of large graphs visible, even if they overlap with their neighbors.
     min_node_diameter: float = 0.0
@@ -126,17 +113,13 @@ class Settings:
 
     @classmethod
     def from_toml(cls, path_toml: str) -> Settings:
-        """Load the settings of one graph from a TOML file."""
+        """Load the drawing settings of one graph from a TOML file."""
         with open(path_toml, "rb") as fh:
             config = tomllib.load(fh)
         unknown = set(config) - {field.name for field in fields(cls)}
         if len(unknown) > 0:
             raise ValueError(f"Unknown settings in {path_toml}: {sorted(unknown)}")
-        # Highlights are given as node labels or as tables with the fields of Highlight.
-        config["highlight"] = tuple(
-            Highlight(node=item) if isinstance(item, str) else Highlight(**item)
-            for item in config.get("highlight", ())
-        )
+        config["highlight"] = tuple(Highlight(**item) for item in config.get("highlight", ()))
         return cls(**config)
 
     @property
@@ -150,14 +133,59 @@ class Settings:
         }
 
 
-def run(inp: list[str], dest: str = "output"):
+@dataclass(frozen=True)
+class Layout:
+    """Node positions and edge routes computed by Graphviz dot."""
+
+    # The position of every node, in points.
+    pos: dict[int, tuple[float, float]]
+    # For every edge, the control points of a piecewise cubic Bézier curve,
+    # from the center of the source to that of the sink, in points.
+    routes: dict[tuple[int, int], list[tuple[float, float]]]
+    # The bounding box of the layout, (x0, y0, x1, y1), in points.
+    bbox: tuple[float, float, float, float]
+    # The diameter of the nodes, in points.
+    node_diameter: float
+    # The aspect ratio (height / width) of the figure.
+    ratio: float
+
+    @classmethod
+    def from_json(cls, path_layout: str) -> Layout:
+        """Load the JSON output of Graphviz dot (`dot -Tjson0`)."""
+        with open(path_layout) as fh:
+            laid_out = json.load(fh)
+        # Edges refer to their nodes by their index in the list of objects.
+        nodes = [int(obj["name"]) for obj in laid_out["objects"]]
+        pos = {
+            node: parse_points(obj["pos"])[0]
+            for node, obj in zip(nodes, laid_out["objects"], strict=True)
+        }
+        routes = {
+            (nodes[edge["tail"]], nodes[edge["head"]]): parse_points(edge["pos"])
+            for edge in laid_out.get("edges", [])
+        }
+        bbox = tuple(float(word) for word in laid_out["bb"].split(","))
+        # All nodes have the same fixed width, in inches.
+        widths = {obj["width"] for obj in laid_out["objects"]}
+        if len(widths) != 1:
+            raise ValueError(f"Expected one node width in {path_layout}, got {sorted(widths)}")
+        node_diameter = 72 * float(widths.pop())
+        return cls(pos, routes, bbox, node_diameter, float(laid_out["ratio"]))
+
+
+def work(inp: list[str], dest: str = "output"):
     """Draw the dependency and provenance graphs.
 
-    The inputs are a JSON file with the graphs and a TOML file with settings.
+    The inputs are a JSON file with the graphs, a JSON file with the layout computed by dot,
+    and a TOML file with drawing settings.
     """
-    path_json, path_toml = (Path(path) for path in inp)
-    if not (path_json.endswith(".json") and path_toml.endswith(".toml")):
-        raise ValueError(f"Expected a JSON file and a TOML file, got {inp}")
+    path_json, path_layout, path_toml = (Path(path) for path in inp)
+    if not (
+        path_json.endswith(".json")
+        and path_layout.endswith("-layout.json")
+        and path_toml.endswith(".toml")
+    ):
+        raise ValueError(f"Expected a graph JSON, a layout JSON and a TOML file, got {inp}")
     settings = Settings.from_toml(path_toml)
 
     # Matplotlib loads this file when it is imported.
@@ -187,9 +215,9 @@ def run(inp: list[str], dest: str = "output"):
     # Determine the style of the nodes
     highlights = find_highlights(settings.highlight, labels, classes)
 
-    # Use dot from graphviz to lay out the union of both graphs and then draw them with matplotlib.
+    # Draw both graphs with the layout of their union, computed by dot.
     # Isolated nodes of the provenance-only classes are left out of the dependency graph.
-    layout = dot_layout(nx.compose(dep, prov), settings)
+    layout = Layout.from_json(path_layout)
     dep.remove_nodes_from([i for i in dep if classes[i] in PROV_ONLY and dep.degree(i) == 0])
     draw(dep, classes, highlights, layout, settings, path_dep)
     draw(prov, classes, highlights, layout, settings, path_prov)
@@ -205,104 +233,30 @@ def find_highlights(
     highlights
         For every highlighted node, its index and the highlight with a non-empty text.
     """
-    indexes = {label: i for i, label in enumerate(labels)}
     highlights = {}
     for item in highlight:
-        i = indexes.get(item.node)
-        if i is None:
+        # Only `*` is a wildcard, so that brackets in commands need no escaping.
+        regex = re.compile(".*".join(re.escape(part) for part in item.node.split("*")))
+        matches = [i for i, label in enumerate(labels) if regex.fullmatch(label)]
+        if len(matches) == 0:
             hint = get_close_matches(item.node, labels, n=3, cutoff=0.5)
-            print(f"Node to highlight not found: {item.node!r}. Close matches: {hint}")
-            continue
-        text = item.text
-        if text == "":
-            if classes[i] == "step":
-                text = item.node.partition("  # wd=")[0]
-            else:
-                text = item.node.rstrip("/").rpartition("/")[2]
-        highlights[i] = replace(item, text=text)
+            print(f"WARNING: Node to highlight not found: {item.node!r}. Close matches: {hint}")
+        elif len(matches) > 1:
+            print(
+                f"WARNING: Node to highlight matches {len(matches)} nodes: {item.node!r}. "
+                "All are highlighted."
+            )
+            for i in matches:
+                print(f"  {labels[i]!r}")
+        for i in matches:
+            text = item.text
+            if text == "":
+                if classes[i] == "step":
+                    text = labels[i].partition("  # wd=")[0]
+                else:
+                    text = labels[i].rstrip("/").rpartition("/")[2]
+            highlights[i] = replace(item, text=text)
     return highlights
-
-
-def dot_layout(graph: nx.DiGraph, settings: Settings) -> tuple[dict, dict, tuple]:
-    """Compute node positions and edge routes with Graphviz dot.
-
-    The neighbors of nodes with a large fan-in or fan-out are staggered over multiple ranks.
-    The number of ranks grows with the square root of the fan-in or fan-out.
-    Edges that would close a cycle do not constrain the ranks of the nodes.
-
-    Returns
-    -------
-    pos
-        The position of every node, in points.
-    routes
-        For every edge, the control points of a piecewise cubic Bézier curve,
-        from the center of the source to that of the sink, in points.
-    bbox
-        The bounding box of the layout, (x0, y0, x1, y1), in points.
-    """
-    # The graph flows upwards, from inputs and creators at the bottom to products at the top.
-    # The ratio spreads the ranks (or the nodes in a rank) to match the aspect ratio of the figure.
-    # The layout is only used for positions. Hence, nodes have no labels.
-    # Edges have no arrowheads and are not clipped,
-    # so their splines run from center to center, hidden behind the nodes drawn on top.
-    minlens = stagger_edges(graph, settings.stagger_degree)
-    node_order = list(graph)
-    edge_order = list(graph.edges)
-    if settings.seed != 0:
-        rng = np.random.default_rng(settings.seed)
-        node_order = [node_order[i] for i in rng.permutation(len(node_order))]
-        edge_order = [edge_order[i] for i in rng.permutation(len(edge_order))]
-    lines = [
-        "digraph {",
-        (
-            f"graph [rankdir=BT, nodesep={settings.nodesep}, ranksep={settings.ranksep}, "
-            f"ratio={FIGSIZE[1] / FIGSIZE[0]:.4f}];"
-        ),
-        f'node [shape=circle, fixedsize=true, width={settings.node_diameter}, label=""];',
-        "edge [arrowhead=none, headclip=false, tailclip=false];",
-        *(f"{node};" for node in node_order),
-        *(f"{a} -> {b} [minlen={minlens.get((a, b), 1)}];" for a, b in edge_order),
-        "}",
-    ]
-    result = subprocess.run(
-        ["dot", "-Tjson0"], input="\n".join(lines), stdout=subprocess.PIPE, text=True, check=True
-    )
-    laid_out = json.loads(result.stdout)
-
-    # Edges refer to their nodes by their index in the list of objects.
-    nodes = [int(obj["name"]) for obj in laid_out["objects"]]
-    pos = {
-        node: parse_points(obj["pos"])[0]
-        for node, obj in zip(nodes, laid_out["objects"], strict=True)
-    }
-    routes = {
-        (nodes[edge["tail"]], nodes[edge["head"]]): parse_points(edge["pos"])
-        for edge in laid_out.get("edges", [])
-    }
-    bbox = tuple(float(word) for word in laid_out["bb"].split(","))
-    return pos, routes, bbox
-
-
-def stagger_edges(graph: nx.DiGraph, stagger_degree: float) -> dict[tuple[int, int], int]:
-    """Determine minimal edge lengths to stagger the neighbors of high-degree nodes.
-
-    Returns
-    -------
-    minlens
-        The minimal length (in ranks) of every staggered edge, i.e. longer than one rank.
-        An edge staggered for both of its ends gets the largest of the two lengths.
-    """
-    minlens = {}
-    if stagger_degree <= 0:
-        return minlens
-    for node_edges in graph.in_edges, graph.out_edges:
-        for node in graph:
-            edges = list(node_edges(node))
-            stagger = math.ceil(math.sqrt(len(edges) / stagger_degree))
-            for i, edge in enumerate(edges):
-                if i % stagger > 0:
-                    minlens[edge] = max(minlens.get(edge, 1), 1 + i % stagger)
-    return minlens
 
 
 def parse_points(text: str) -> list[tuple[float, float]]:
@@ -314,22 +268,22 @@ def draw(
     graph: nx.DiGraph,
     classes: list[str],
     highlights: dict[int, Highlight],
-    layout: tuple[dict, dict, tuple],
+    layout: Layout,
     settings: Settings,
     path_svg: str,
 ):
     """Draw one graph, with fixed axes limits, so that all figures share node positions."""
-    pos, routes, bbox = layout
+    figsize = (FIG_WIDTH, FIG_WIDTH * layout.ratio)
     # The axes are placed manually, so the constrained layout from matplotlibrc is disabled.
-    fig = Figure(figsize=FIGSIZE, layout="none")
+    fig = Figure(figsize=figsize, layout="none")
     ax = fig.add_axes((0, 0, 1, 1))
     ax.set_axis_off()
-    scale = fit_axes(ax, bbox)
+    scale = fit_axes(ax, layout.bbox, figsize)
     # Node radius in the figure, in points.
-    radius = 0.5 * max(settings.node_diameter * 72 * scale, settings.min_node_diameter)
+    radius = 0.5 * max(layout.node_diameter * scale, settings.min_node_diameter)
 
     for source, sink in graph.edges:
-        points = routes[source, sink]
+        points = layout.routes[source, sink]
         codes = [mpath.Path.MOVETO] + [mpath.Path.CURVE4] * (len(points) - 1)
         path = mpath.Path(points, codes)
         ax.add_patch(PathPatch(path, fill=False, **settings.edge_style))
@@ -338,7 +292,7 @@ def draw(
 
     # Nodes without outline.
     ax.scatter(
-        *np.transpose([pos[i] for i in graph]),
+        *np.transpose([layout.pos[i] for i in graph]),
         # Marker area, in points squared.
         s=(2 * radius) ** 2,
         c=[COLORS[classes[i]] for i in graph],
@@ -351,7 +305,7 @@ def draw(
     for i, item in highlights.items():
         if i not in graph:
             continue
-        x, y = pos[i]
+        x, y = layout.pos[i]
         diameter = 2 * radius
         if settings.highlight_diameter > 0:
             diameter = max(diameter, settings.highlight_diameter)
@@ -384,7 +338,7 @@ def draw(
     fig.savefig(path_svg, format="svg")
 
 
-def fit_axes(ax, bbox: tuple[float, float, float, float]) -> float:
+def fit_axes(ax, bbox: tuple[float, float, float, float], figsize: tuple[float, float]) -> float:
     """Fit the bounding box of the layout in the axes, with equal aspect ratio.
 
     Returns
@@ -392,7 +346,7 @@ def fit_axes(ax, bbox: tuple[float, float, float, float]) -> float:
     scale
         The size in the figure (in points) of one point in the layout.
     """
-    width, height = (72 * size for size in FIGSIZE)
+    width, height = (72 * size for size in figsize)
     x0, y0, x1, y1 = bbox
     scale = min((width - 2 * MARGIN) / (x1 - x0), (height - 2 * MARGIN) / (y1 - y0))
     xmid, ymid = 0.5 * (x0 + x1), 0.5 * (y0 + y1)

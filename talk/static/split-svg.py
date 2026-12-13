@@ -58,7 +58,7 @@ def _show(layer):
         del layer.attrib["style"]
 
 
-def run(inp: list[str], dest: str = "output"):
+def work(inp: list[str], dest: str = "output"):
     """Write one SVG file per top-level Inkscape layer."""
     path_src = Path(inp[0])
     if not path_src.endswith(".svg"):

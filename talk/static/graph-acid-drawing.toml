@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
+# SPDX-License-Identifier: CC-BY-4.0
+
+# In node labels, `*` matches any sequence of characters.
+# Groups of similar nodes (generated datasets, kernels and plots) are labeled
+# with one representative at the edge of the group.
+
+# Overview file
+
+[[highlight]]
+node = "overview.pdf"
+side = "left"
+
+[[highlight]]
+node = "sr-compile-typst overview.typ overview.pdf *"
+text = "sr-compile-typst"
+side = "left"
+
+
+[[highlight]]
+node = "../acidic/src/acidic/__init__.py"
+text = "acidic library"
+side = "left"
+
+[[highlight]]
+node = "kernels/exp2.py"
+text = "12 × kernels/*.py"
+side = "right"
+
+[[highlight]]
+node = "./scripts/generate.py * pow1exp output/pow1exp.zip"
+text = "12 × ./generate.py"
+side = "left"
+
+[[highlight]]
+node = "output/pow1exp.zip"
+text = "12 × *.zip"
+side = "left"
+
+[[highlight]]
+node = "./scripts/summarize.py *"
+text = "./summarize.py"
+
+[[highlight]]
+node = "output/kernels.csv"
+side = "left"
+
+[[highlight]]
+node = "./scripts/plot.py *"
+text = "./plot.py"
+side = "left"
+
+[[highlight]]
+node = "output/plot_msds.svg"
+text = "4 × *.svg"
+side = "left"
+
+# Git information
+
+[[highlight]]
+node = "git-version.txt"
+
+[[highlight]]
+node = "git describe --tags --match 'v*' > git-version.txt"
+text = "git describe"
+
+# Workflow definition
+
+[[highlight]]
+node = "./plan.py"
+side = "left"
+
+[[highlight]]
+node = "plan.py"
+side = "left"

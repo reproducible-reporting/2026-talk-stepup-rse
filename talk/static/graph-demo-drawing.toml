@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
+# SPDX-License-Identifier: CC-BY-4.0
+
+# Label every node, without enlarging or outlining it.
+highlight_diameter = 0
+
+[[highlight]]
+node = "plan.py"
+
+[[highlight]]
+node = "./plan.py"
+
+[[highlight]]
+node = "iris.csv"
+
+[[highlight]]
+node = "plot_petals.py"
+
+[[highlight]]
+node = "plot_sepals.py"
+
+[[highlight]]
+node = "report.tex"
+
+[[highlight]]
+node = "./plot_petals.py"
+
+[[highlight]]
+node = "petals.pdf"
+
+[[highlight]]
+node = "./plot_sepals.py"
+
+[[highlight]]
+node = "sepals.pdf"
+
+[[highlight]]
+node = "sr-compile-latex report.tex"
+
+[[highlight]]
+node = "report.pdf"
+side = "left"
