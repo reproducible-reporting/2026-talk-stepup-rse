@@ -205,7 +205,7 @@
   animation: {
     import anim: *
     init(handout: true)
-    sub(replace("img", image("static/dataflow2.svg", height: 0.8*deck-height)))
+    sub(replace("img", image("static/dataflow4.svg", height: 0.8*deck-height)))
   }
 )[
   = Incremental development
