@@ -32,7 +32,7 @@
   authors: [
     #underline[Toon Verstraelen] #super[⬣]#h(0.2cm)
     Robbe Bohy #super[⬣]#h(0.2cm)
-    August Mortier #super[*+*]#h(0.2cm)
+    August Rogier #super[*+*]#h(0.2cm)
     Simon De Cock #super[⬣]#h(0.2cm)
     Kendrick Di Piro #super[⬣]#h(0.2cm)
     Jelle Vekeman #super[*+*]#h(0.2cm)
@@ -66,9 +66,9 @@
   }
 )[
   #place[
-    = Game of the goose
+    = Game of the Goose
 
-    #tag("edition")[_The university edition_]
+    #tag("edition")[_The University Edition_]
   ]
   #place(dx: 11cm)[
     #place(image("output/goose-board.svg", height: 16cm))
@@ -108,7 +108,7 @@
 
 #slide[
   #place[
-    = Game of the goose
+    = Game of the Goose
 
     _Version 2_
   ]
@@ -193,10 +193,10 @@
       Each result is traceable
     ]),
     tag("c", numpan("C", ugc.green, ugl.green)[
-      *Ready for deposit*, anytime \
+      *Ready for deposit*, anytime
     ]),
     tag("d", numpan("D", ugc.green, ugl.green)[
-      *Incremental* development \
+      *Incremental* development
     ]),
   ))
 ]
@@ -242,7 +242,7 @@
     ]
 
     #tag("auth")[
-      *Authoring:* Latex, Word, OpenOffice, Typst, ...
+      *Authoring:* LaTeX, Word, LibreOffice, Typst, ...
 
       ...
     ]
