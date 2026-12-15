@@ -12,7 +12,7 @@ SPDX-License-Identifier: CC-BY-4.0
 [![Reproducible Reporting](https://raw.githubusercontent.com/reproducible-reporting/.github/main/profile/logo.svg)](https://github.com/reproducible-reporting)
 [![Release](https://img.shields.io/github/v/release/reproducible-reporting/2026-talk-stepup-rse)](https://github.com/reproducible-reporting/2026-talk-stepup-rse/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25225163.svg)](https://doi.org/10.5281/zenodo.25225163)
-[![UGent Biblio](https://img.shields.io/badge/Ugent%20Biblio-1e64c8-01M7MK2WMGPB0ESD3FQR7C8BE6)](https://biblio.ugent.be/publication/01M7MK2WMGPB0ESD3FQR7C8BE6)
+[![UGent Biblio](https://img.shields.io/badge/Ugent%20Biblio-01M7MK2WMGPB0ESD3FQR7C8BE6-1e64c8)](https://biblio.ugent.be/publication/01M7MK2WMGPB0ESD3FQR7C8BE6)
 
 This is the source repository for a contribution to [RSE26](https://www.vibconferences.be/events/research-software-engineering-day-4th-edition)
 taking place in Ghent (Zwijnaarde) on Tuesday 15 December 2026.
