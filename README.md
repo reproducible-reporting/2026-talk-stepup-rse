@@ -5,18 +5,20 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Source Materials for the Talk "Rerun, Don't Redo: Executable Publications and Datasets with StepUp"
 
-![License](https://img.shields.io/github/license/reproducible-reporting/2026-talk-stepup-rse)
+[![License](https://img.shields.io/github/license/reproducible-reporting/2026-talk-stepup-rse)](REUSE.toml)
 [![prek](https://github.com/reproducible-reporting/2026-talk-stepup-rse/actions/workflows/prek.yaml/badge.svg)](https://github.com/reproducible-reporting/2026-talk-stepup-rse/actions/workflows/prek.yaml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![Supported Typst release](https://img.shields.io/badge/typst-0.15.1-239dad?logo=typst&logoColor=white)](https://github.com/typst/typst/releases/tag/v0.15.1)
+[![Supported Typst release](https://img.shields.io/badge/typst-0.15.0-239dad?logo=typst&logoColor=white)](https://github.com/typst/typst/releases/tag/v0.15.1)
 [![Reproducible Reporting](https://raw.githubusercontent.com/reproducible-reporting/.github/main/profile/logo.svg)](https://github.com/reproducible-reporting)
+[![Release](https://img.shields.io/github/v/release/reproducible-reporting/2026-talk-stepup-rse)](https://github.com/reproducible-reporting/2026-talk-stepup-rse/releases)
 
 This is the source repository for a contribution to [RSE26](https://www.vibconferences.be/events/research-software-engineering-day-4th-edition)
 taking place in Ghent (Zwijnaarde) on Tuesday 15 December 2026.
+You can download the compiled `slides.html` and `handout.pdf` from the
+[Releases](https://github.com/reproducible-reporting/2026-talk-stepup-rse/releases)
+of this repository.
 
 ## Abstract
-
-(249 / 250 words)
 
 Although reproducibility is a cornerstone of science,
 our publication practices do not reflect this.
