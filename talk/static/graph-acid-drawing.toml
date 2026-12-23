@@ -10,7 +10,7 @@
 edge_width = 0.7
 arrow_size = 6
 
-# Overview file
+# Zenodo sync
 
 [[highlight]]
 node = "sd-sync-zenodo sync_zenodo.yaml *"
@@ -26,6 +26,18 @@ side = "left"
 node = "sd-make-inventory sync_zenodo_inventory.jsonl *"
 text = "sd-make-inventory"
 
+# A few essentials
+
+[[highlight]]
+node = "1_dataset/output/exp1w.zip"
+text = "12 × *.zip"
+side = "right"
+
+[[highlight]]
+node = "./scripts/generate.py * pow1p *"
+text = "12 × ./generate.py"
+side = "above"
+
 [[highlight]]
 node = "acidic/src/acidic/__init__.py"
 text = "acidic library"
@@ -35,16 +47,6 @@ side = "below"
 node = "1_dataset/kernels/exp1p.py"
 text = "12 × kernels/*.py"
 side = "below"
-
-[[highlight]]
-node = "./scripts/generate.py * pow1p *"
-text = "12 × ./generate.py"
-side = "above"
-
-[[highlight]]
-node = "1_dataset/output/exp1w.zip"
-text = "12 × *.zip"
-side = "right"
 
 # Git information
 
