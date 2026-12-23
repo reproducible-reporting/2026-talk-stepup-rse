@@ -472,18 +472,9 @@
 ]
 
 #slide[
-  #v(0.5cm)
   #image("output/graph-macebench-dep.svg", width: 100%)
-  #place(top+left)[*Dependency graph* of a Tier-1 application benchmark]
+  #place(top+left)[*Dependency graph* \ of a Tier-1 application benchmark]
 ]
-
-/*
-#slide[
-  #v(0.5cm)
-  #image("output/graph-macebench-prov.svg", width: 100%)
-  #place(top+left)[*Provenance graph* of a Tier-1 application benchmark]
-]
-*/
 
 #slide[
   #image("output/graph-acid-dep.svg", width: 100%)
@@ -513,12 +504,10 @@
   #place(top+left)[*Dependency graph* of the article]
 ]
 
-/*
 #slide[
   #image("output/graph-paper-prov.svg", width: 100%)
   #place(top+left)[*Provenance graph* of the article]
 ]
-*/
 
 #let dark = luma(50%)
 

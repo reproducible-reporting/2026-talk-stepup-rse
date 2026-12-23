@@ -4,20 +4,19 @@
 # In node labels, `*` matches any sequence of characters.
 
 [[highlight]]
-node = "plan.py"
-side = "left"
+node = "cbn_gpu.png"
 
 [[highlight]]
-node = "./plan.py"
-side = "left"
+node = "scripts/plot_gpu.py *"
+text = "./plot_gpu.py"
 
 [[highlight]]
-node = "static/job_template_mace_gpu.sh"
-side = "below"
+node = "cbn_gpu.csv"
+side = "right"
 
 [[highlight]]
-node = "1_gpus/slurmjob.sh"
-side = "left"
+node = "scripts/process_gpu.py *"
+text = "./process_gpu.py"
 
 [[highlight]]
 node = "sq-sbatch-and-wait  # wd=1_gpus"
@@ -37,16 +36,24 @@ node = "sq-sbatch-and-wait  # wd=8_gpus"
 text = "8 GPUs"
 
 [[highlight]]
-node = "scripts/process_gpu.py *"
-text = "./process_gpu.py"
-
-[[highlight]]
-node = "cbn_gpu.csv"
+node = "1_gpus/slurmjob.sh"
 side = "left"
 
 [[highlight]]
-node = "scripts/plot_gpu.py *"
-text = "./plot_gpu.py"
+node = "sc-render-jinja static/job_template_mace_gpu.sh 1_gpus/*"
+text = "sc-render-jinja"
+side = "left"
 
 [[highlight]]
-node = "cbn_gpu.png"
+node = "static/job_template_mace_gpu.sh"
+side = "left"
+
+# Workflow definition
+
+[[highlight]]
+node = "plan.py"
+side = "right"
+
+[[highlight]]
+node = "./plan.py"
+side = "right"
