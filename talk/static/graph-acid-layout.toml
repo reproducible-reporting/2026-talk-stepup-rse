@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2026 StepUp Talk AUTHORS (https://github.com/reproducible-reporting/2026-talk-stepup-rse)
 # SPDX-License-Identifier: CC-BY-4.0
 
-seed = 0
-stagger_degree = 20.0
+# Only the dependency graph is shown in the slides.
+provenance = false
+seed = 39
+# Staggering would only spread the groups of similar nodes over multiple ranks.
+stagger_degree = 0

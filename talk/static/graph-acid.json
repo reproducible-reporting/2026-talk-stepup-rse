@@ -13,44 +13,672 @@
       "label": "./plan.py"
     },
     {
-      "class": "step",
-      "label": "git describe --tags --match 'v*' > git-version.txt"
-    },
-    {
       "class": "built_file",
       "label": "git-version.txt"
     },
     {
+      "class": "static_tree",
+      "label": "acidic/"
+    },
+    {
+      "class": "static_file",
+      "label": "matplotlibrc"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/plan.py"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/plan.py"
+    },
+    {
+      "class": "static_file",
+      "label": "3_zenodo/plan.py"
+    },
+    {
       "class": "step",
-      "label": "git log -n1 --pretty='format:(%cs %h)' > git-date.txt"
+      "label": "./plan.py  # wd=1_dataset"
+    },
+    {
+      "class": "static_tree",
+      "label": "1_dataset/kernels/"
+    },
+    {
+      "class": "static_tree",
+      "label": "1_dataset/scripts/"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/overview.typ"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/references.bib"
     },
     {
       "class": "built_file",
-      "label": "git-date.txt"
+      "label": "1_dataset/output/settings.json"
     },
     {
-      "class": "static_tree",
-      "label": "../acidic/"
-    },
-    {
-      "class": "static_tree",
-      "label": "kernels/"
-    },
-    {
-      "class": "static_tree",
-      "label": "scripts/"
+      "class": "step",
+      "label": "./scripts/generate_lookup.py output/codec.zip  # wd=1_dataset"
     },
     {
       "class": "static_file",
-      "label": "../matplotlibrc"
+      "label": "1_dataset/scripts/generate_lookup.py"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/codec.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json exp1p output/exp1p.zip  # wd=1_dataset"
     },
     {
       "class": "static_file",
-      "label": "overview.typ"
+      "label": "1_dataset/scripts/generate.py"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/exp1p.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json exp1w output/exp1w.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/exp1w.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json exp2 output/exp2.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/exp2.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json sho1pcrit output/sho1pcrit.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/sho1pcrit.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json sho1punder output/sho1punder.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/sho1punder.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json sho1wcrit output/sho1wcrit.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/sho1wcrit.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json sho1wunder output/sho1wunder.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/sho1wunder.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json sho2crit output/sho2crit.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/sho2crit.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json sho2under output/sho2under.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/sho2under.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json pow1p output/pow1p.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/pow1p.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json pow1exp output/pow1exp.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/pow1exp.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/generate.py output/codec.zip output/settings.json pow1sho output/pow1sho.zip  # wd=1_dataset"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/pow1sho.zip"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/summarize.py output/settings.json output/kernels.csv  # wd=1_dataset"
     },
     {
       "class": "static_file",
-      "label": "references.bib"
+      "label": "1_dataset/scripts/summarize.py"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/kernels.csv"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/plot.py ../matplotlibrc output/codec.zip output/settings.json output/exp1p.zip output/exp1w.zip output/exp2.zip output/sho1pcrit.zip output/sho1punder.zip output/sho1wcrit.zip output/sho1wunder.zip output/sho2crit.zip output/sho2under.zip output/pow1p.zip output/pow1exp.zip output/pow1sho.zip output/plot_seqs.svg output/plot_acs.svg output/plot_psds.svg output/plot_msds.svg  # wd=1_dataset"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/scripts/plot.py"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/plot_acs.svg"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/plot_msds.svg"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/plot_psds.svg"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/output/plot_seqs.svg"
+    },
+    {
+      "class": "built_file",
+      "label": "1_dataset/overview.pdf"
+    },
+    {
+      "class": "static_file",
+      "label": "acidic/src/acidic/__init__.py"
+    },
+    {
+      "class": "static_file",
+      "label": "acidic/src/acidic/utils.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/exp1p.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/exp1w.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/exp2.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/sho1pcrit.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/sho1punder.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/sho1wcrit.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/sho1wunder.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/sho2crit.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/pow1sho.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/pow1exp.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/pow1p.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/kernels/sho2under.py"
+    },
+    {
+      "class": "static_file",
+      "label": "acidic/src/acidic/kernels.py"
+    },
+    {
+      "class": "static_file",
+      "label": "1_dataset/scripts/example_usage.py"
+    },
+    {
+      "class": "step",
+      "label": "./plan.py  # wd=2_validation"
+    },
+    {
+      "class": "step",
+      "label": "./plan.py  # wd=3_zenodo"
+    },
+    {
+      "class": "static_tree",
+      "label": "2_validation/scripts/"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/references.bib"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/validation.typ"
+    },
+    {
+      "class": "step",
+      "label": "git archive --format=zip --output 3_zenodo/main.zip HEAD"
+    },
+    {
+      "class": "built_file",
+      "label": "3_zenodo/main.zip"
+    },
+    {
+      "class": "static_file",
+      "label": "3_zenodo/sync_zenodo.yaml"
+    },
+    {
+      "class": "static_file",
+      "label": "3_zenodo/zenodo_description.md"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/exp1p.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/exp1p_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/scripts/check_acf_consistency.py"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp1p_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/exp1p.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/exp1p_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/scripts/check_stationarity.py"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp1p_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py exp1p output/exp1p_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/scripts/check_codec.py"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp1p_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/exp1w.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/exp1w_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp1w_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/exp1w.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/exp1w_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp1w_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py exp1w output/exp1w_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp1w_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/exp2.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/exp2_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp2_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/exp2.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/exp2_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp2_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py exp2 output/exp2_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/exp2_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/sho1pcrit.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho1pcrit_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1pcrit_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/sho1pcrit.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho1pcrit_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1pcrit_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py sho1pcrit output/sho1pcrit_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1pcrit_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/sho1punder.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho1punder_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1punder_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/sho1punder.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho1punder_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1punder_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py sho1punder output/sho1punder_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1punder_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/sho1wcrit.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho1wcrit_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1wcrit_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/sho1wcrit.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho1wcrit_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1wcrit_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py sho1wcrit output/sho1wcrit_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1wcrit_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/sho1wunder.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho1wunder_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1wunder_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/sho1wunder.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho1wunder_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1wunder_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py sho1wunder output/sho1wunder_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho1wunder_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/sho2crit.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho2crit_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho2crit_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/sho2crit.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho2crit_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho2crit_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py sho2crit output/sho2crit_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho2crit_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/sho2under.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho2under_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho2under_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/sho2under.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/sho2under_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho2under_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py sho2under output/sho2under_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/sho2under_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/pow1p.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/pow1p_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1p_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/pow1p.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/pow1p_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1p_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py pow1p output/pow1p_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1p_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/pow1exp.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/pow1exp_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1exp_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/pow1exp.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/pow1exp_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1exp_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py pow1exp output/pow1exp_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1exp_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_acf_consistency.py ../1_dataset/output/pow1sho.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/pow1sho_acf_consist.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1sho_acf_consist.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_stationarity.py ../1_dataset/output/pow1sho.zip ../1_dataset/output/codec.zip ../1_dataset/output/settings.json output/pow1sho_stationarity.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1sho_stationarity.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/check_codec.py pow1sho output/pow1sho_codec.npz  # wd=2_validation"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/pow1sho_codec.npz"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/run_example.py ../1_dataset/scripts/example_usage.py ../1_dataset/output  # wd=2_validation"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/scripts/run_example.py"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/plot.py ../matplotlibrc --acf_consist output/exp1p_acf_consist.npz output/exp1w_acf_consist.npz output/exp2_acf_consist.npz output/sho1pcrit_acf_consist.npz output/sho1punder_acf_consist.npz output/sho1wcrit_acf_consist.npz output/sho1wunder_acf_consist.npz output/sho2crit_acf_consist.npz output/sho2under_acf_consist.npz output/pow1p_acf_consist.npz output/pow1exp_acf_consist.npz output/pow1sho_acf_consist.npz --codec output/exp1p_codec.npz output/exp1w_codec.npz output/exp2_codec.npz output/sho1pcrit_codec.npz output/sho1punder_codec.npz output/sho1wcrit_codec.npz output/sho1wunder_codec.npz output/sho2crit_codec.npz output/sho2under_codec.npz output/pow1p_codec.npz output/pow1exp_codec.npz output/pow1sho_codec.npz -- output/acf_consist.svg output/codec.svg  # wd=2_validation"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/scripts/plot.py"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/acf_consist.svg"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/codec.svg"
+    },
+    {
+      "class": "step",
+      "label": "./scripts/tabulate_stat.py output/exp1p_stationarity.npz output/exp1w_stationarity.npz output/exp2_stationarity.npz output/sho1pcrit_stationarity.npz output/sho1punder_stationarity.npz output/sho1wcrit_stationarity.npz output/sho1wunder_stationarity.npz output/sho2crit_stationarity.npz output/sho2under_stationarity.npz output/pow1p_stationarity.npz output/pow1exp_stationarity.npz output/pow1sho_stationarity.npz output/stationarity.csv  # wd=2_validation"
+    },
+    {
+      "class": "static_file",
+      "label": "2_validation/scripts/tabulate_stat.py"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/output/stationarity.csv"
+    },
+    {
+      "class": "built_file",
+      "label": "2_validation/validation.pdf"
+    },
+    {
+      "class": "static_file",
+      "label": "LICENSES/CC-BY-SA-4.0.txt"
+    },
+    {
+      "class": "static_file",
+      "label": "LICENSES/CC0-1.0.txt"
+    },
+    {
+      "class": "static_file",
+      "label": "LICENSES/LGPL-3.0-or-later.txt"
+    },
+    {
+      "class": "built_file",
+      "label": "3_zenodo/sync_zenodo_inventory.jsonl"
+    },
+    {
+      "class": "static_file",
+      "label": ".gitattributes"
+    },
+    {
+      "class": "step",
+      "label": "sd-make-inventory sync_zenodo_inventory.jsonl --paths ../1_dataset/overview.pdf ../2_validation/validation.pdf ../1_dataset/output/codec.zip ../1_dataset/output/kernels.csv ../1_dataset/output/settings.json ../1_dataset/output/exp1p.zip ../1_dataset/output/exp1w.zip ../1_dataset/output/exp2.zip ../1_dataset/output/sho1pcrit.zip ../1_dataset/output/sho1punder.zip ../1_dataset/output/sho1wcrit.zip ../1_dataset/output/sho1wunder.zip ../1_dataset/output/sho2crit.zip ../1_dataset/output/sho2under.zip ../1_dataset/output/pow1p.zip ../1_dataset/output/pow1exp.zip ../1_dataset/output/pow1sho.zip main.zip ../LICENSES/CC-BY-SA-4.0.txt ../LICENSES/CC0-1.0.txt ../LICENSES/LGPL-3.0-or-later.txt  # wd=3_zenodo"
+    },
+    {
+      "class": "step",
+      "label": "git log -n1 --pretty='%(describe:tags,match=v*) (%cs %h)' > git-version.txt"
     },
     {
       "class": "static_file",
@@ -62,231 +690,19 @@
     },
     {
       "class": "step",
-      "label": "cp -p local-settings.json output/settings.json"
-    },
-    {
-      "class": "built_file",
-      "label": "output/settings.json"
+      "label": "cp -p local-settings.json 1_dataset/output/settings.json"
     },
     {
       "class": "step",
-      "label": "./scripts/generate_lookup.py output/codec.zip"
-    },
-    {
-      "class": "static_file",
-      "label": "scripts/generate_lookup.py"
-    },
-    {
-      "class": "built_file",
-      "label": "output/codec.zip"
+      "label": "sr-compile-typst overview.typ overview.pdf --root=../ --sys-input-path official_settings=../settings.json used_settings=output/settings.json kernels=output/kernels.csv  # wd=1_dataset"
     },
     {
       "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json exp1p output/exp1p.zip"
-    },
-    {
-      "class": "static_file",
-      "label": "scripts/generate.py"
-    },
-    {
-      "class": "built_file",
-      "label": "output/exp1p.zip"
+      "label": "sr-compile-typst validation.typ validation.pdf --root=../ --sys-input-path official_settings=../settings.json used_settings=../1_dataset/output/settings.json stationarity=output/stationarity.csv  # wd=2_validation"
     },
     {
       "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json exp1w output/exp1w.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/exp1w.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json exp2 output/exp2.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/exp2.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json sho1pcrit output/sho1pcrit.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/sho1pcrit.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json sho1punder output/sho1punder.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/sho1punder.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json sho1wcrit output/sho1wcrit.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/sho1wcrit.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json sho1wunder output/sho1wunder.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/sho1wunder.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json sho2crit output/sho2crit.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/sho2crit.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json sho2under output/sho2under.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/sho2under.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json pow1p output/pow1p.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/pow1p.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json pow1exp output/pow1exp.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/pow1exp.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/generate.py output/codec.zip output/settings.json pow1sho output/pow1sho.zip"
-    },
-    {
-      "class": "built_file",
-      "label": "output/pow1sho.zip"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/summarize.py output/settings.json output/kernels.csv"
-    },
-    {
-      "class": "static_file",
-      "label": "scripts/summarize.py"
-    },
-    {
-      "class": "built_file",
-      "label": "output/kernels.csv"
-    },
-    {
-      "class": "step",
-      "label": "./scripts/plot.py ../matplotlibrc output/codec.zip output/settings.json output/exp1p.zip output/exp1w.zip output/exp2.zip output/sho1pcrit.zip output/sho1punder.zip output/sho1wcrit.zip output/sho1wunder.zip output/sho2crit.zip output/sho2under.zip output/pow1p.zip output/pow1exp.zip output/pow1sho.zip output/plot_seqs.svg output/plot_acs.svg output/plot_psds.svg output/plot_msds.svg"
-    },
-    {
-      "class": "static_file",
-      "label": "scripts/plot.py"
-    },
-    {
-      "class": "built_file",
-      "label": "output/plot_acs.svg"
-    },
-    {
-      "class": "built_file",
-      "label": "output/plot_msds.svg"
-    },
-    {
-      "class": "built_file",
-      "label": "output/plot_psds.svg"
-    },
-    {
-      "class": "built_file",
-      "label": "output/plot_seqs.svg"
-    },
-    {
-      "class": "static_file",
-      "label": "../acidic/src/acidic/__init__.py"
-    },
-    {
-      "class": "static_file",
-      "label": "../acidic/src/acidic/kernels.py"
-    },
-    {
-      "class": "static_file",
-      "label": "../acidic/src/acidic/utils.py"
-    },
-    {
-      "class": "built_file",
-      "label": "overview.pdf"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/pow1p.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/sho1pcrit.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/pow1exp.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/exp1p.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/exp2.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/exp1w.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/pow1sho.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/sho1punder.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/sho1wcrit.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/sho1wunder.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/sho2crit.py"
-    },
-    {
-      "class": "static_file",
-      "label": "kernels/sho2under.py"
-    },
-    {
-      "class": "static_file",
-      "label": "scripts/example_usage.py"
-    },
-    {
-      "class": "step",
-      "label": "sr-compile-typst overview.typ overview.pdf --sys-input-path official_settings=settings.json used_settings=output/settings.json kernels=output/kernels.csv"
+      "label": "sd-sync-zenodo sync_zenodo.yaml zenodo_description.md sync_zenodo_inventory.jsonl --no-check-md5  # wd=3_zenodo"
     }
   ],
   "dependency": [
@@ -296,119 +712,399 @@
     ],
     [
       3,
-      4
+      173
     ],
     [
-      4,
-      71
+      3,
+      174
     ],
     [
       5,
-      6
+      46
+    ],
+    [
+      5,
+      155
     ],
     [
       6,
-      71
+      9
     ],
     [
-      10,
-      48
+      7,
+      69
     ],
     [
-      11,
-      71
+      8,
+      70
     ],
     [
       12,
-      71
+      173
     ],
     [
       13,
-      71
+      173
     ],
     [
       14,
-      2
+      9
     ],
     [
       14,
-      15
+      18
+    ],
+    [
+      14,
+      21
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      14,
+      25
+    ],
+    [
+      14,
+      27
+    ],
+    [
+      14,
+      29
+    ],
+    [
+      14,
+      31
+    ],
+    [
+      14,
+      33
+    ],
+    [
+      14,
+      35
+    ],
+    [
+      14,
+      37
+    ],
+    [
+      14,
+      39
+    ],
+    [
+      14,
+      41
+    ],
+    [
+      14,
+      43
+    ],
+    [
+      14,
+      46
+    ],
+    [
+      14,
+      69
+    ],
+    [
+      14,
+      70
+    ],
+    [
+      14,
+      78
+    ],
+    [
+      14,
+      81
+    ],
+    [
+      14,
+      87
+    ],
+    [
+      14,
+      89
+    ],
+    [
+      14,
+      93
+    ],
+    [
+      14,
+      95
+    ],
+    [
+      14,
+      99
+    ],
+    [
+      14,
+      101
+    ],
+    [
+      14,
+      105
+    ],
+    [
+      14,
+      107
+    ],
+    [
+      14,
+      111
+    ],
+    [
+      14,
+      113
+    ],
+    [
+      14,
+      117
+    ],
+    [
+      14,
+      119
+    ],
+    [
+      14,
+      123
+    ],
+    [
+      14,
+      125
+    ],
+    [
+      14,
+      129
+    ],
+    [
+      14,
+      131
+    ],
+    [
+      14,
+      135
+    ],
+    [
+      14,
+      137
+    ],
+    [
+      14,
+      141
+    ],
+    [
+      14,
+      143
+    ],
+    [
+      14,
+      147
+    ],
+    [
+      14,
+      149
+    ],
+    [
+      14,
+      168
+    ],
+    [
+      14,
+      173
+    ],
+    [
+      14,
+      174
+    ],
+    [
+      14,
+      175
     ],
     [
       15,
-      16
-    ],
-    [
-      16,
-      20
-    ],
-    [
-      16,
-      23
-    ],
-    [
-      16,
-      25
-    ],
-    [
-      16,
-      27
-    ],
-    [
-      16,
-      29
-    ],
-    [
-      16,
-      31
-    ],
-    [
-      16,
-      33
-    ],
-    [
-      16,
-      35
-    ],
-    [
-      16,
-      37
-    ],
-    [
-      16,
-      39
-    ],
-    [
-      16,
-      41
-    ],
-    [
-      16,
-      43
-    ],
-    [
-      16,
-      45
-    ],
-    [
-      16,
-      48
-    ],
-    [
-      16,
-      71
-    ],
-    [
-      17,
-      19
-    ],
-    [
-      18,
       17
     ],
     [
-      19,
+      16,
+      15
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      17,
+      23
+    ],
+    [
+      17,
+      25
+    ],
+    [
+      17,
+      27
+    ],
+    [
+      17,
+      29
+    ],
+    [
+      17,
+      31
+    ],
+    [
+      17,
+      33
+    ],
+    [
+      17,
+      35
+    ],
+    [
+      17,
+      37
+    ],
+    [
+      17,
+      39
+    ],
+    [
+      17,
+      41
+    ],
+    [
+      17,
+      46
+    ],
+    [
+      17,
+      78
+    ],
+    [
+      17,
+      81
+    ],
+    [
+      17,
+      87
+    ],
+    [
+      17,
+      89
+    ],
+    [
+      17,
+      93
+    ],
+    [
+      17,
+      95
+    ],
+    [
+      17,
+      99
+    ],
+    [
+      17,
+      101
+    ],
+    [
+      17,
+      105
+    ],
+    [
+      17,
+      107
+    ],
+    [
+      17,
+      111
+    ],
+    [
+      17,
+      113
+    ],
+    [
+      17,
+      117
+    ],
+    [
+      17,
+      119
+    ],
+    [
+      17,
+      123
+    ],
+    [
+      17,
+      125
+    ],
+    [
+      17,
+      129
+    ],
+    [
+      17,
+      131
+    ],
+    [
+      17,
+      135
+    ],
+    [
+      17,
+      137
+    ],
+    [
+      17,
+      141
+    ],
+    [
+      17,
+      143
+    ],
+    [
+      17,
+      147
+    ],
+    [
+      17,
+      149
+    ],
+    [
+      17,
+      153
+    ],
+    [
+      17,
+      168
+    ],
+    [
+      17,
+      175
+    ],
+    [
+      18,
       20
+    ],
+    [
+      19,
+      18
+    ],
+    [
+      19,
+      21
     ],
     [
       19,
@@ -449,70 +1145,54 @@
     [
       19,
       41
-    ],
-    [
-      19,
-      43
-    ],
-    [
-      19,
-      48
     ],
     [
       20,
+      46
+    ],
+    [
+      20,
+      78
+    ],
+    [
+      20,
+      81
+    ],
+    [
+      20,
+      168
+    ],
+    [
+      20,
+      175
+    ],
+    [
+      21,
       22
     ],
     [
-      21,
-      20
-    ],
-    [
-      21,
-      23
-    ],
-    [
-      21,
-      25
-    ],
-    [
-      21,
-      27
-    ],
-    [
-      21,
-      29
-    ],
-    [
-      21,
-      31
-    ],
-    [
-      21,
-      33
-    ],
-    [
-      21,
-      35
-    ],
-    [
-      21,
-      37
-    ],
-    [
-      21,
-      39
-    ],
-    [
-      21,
-      41
-    ],
-    [
-      21,
-      43
+      22,
+      46
     ],
     [
       22,
-      48
+      87
+    ],
+    [
+      22,
+      89
+    ],
+    [
+      22,
+      153
+    ],
+    [
+      22,
+      168
+    ],
+    [
+      22,
+      175
     ],
     [
       23,
@@ -520,7 +1200,23 @@
     ],
     [
       24,
-      48
+      46
+    ],
+    [
+      24,
+      93
+    ],
+    [
+      24,
+      95
+    ],
+    [
+      24,
+      168
+    ],
+    [
+      24,
+      175
     ],
     [
       25,
@@ -528,7 +1224,23 @@
     ],
     [
       26,
-      48
+      46
+    ],
+    [
+      26,
+      99
+    ],
+    [
+      26,
+      101
+    ],
+    [
+      26,
+      168
+    ],
+    [
+      26,
+      175
     ],
     [
       27,
@@ -536,7 +1248,23 @@
     ],
     [
       28,
-      48
+      46
+    ],
+    [
+      28,
+      105
+    ],
+    [
+      28,
+      107
+    ],
+    [
+      28,
+      168
+    ],
+    [
+      28,
+      175
     ],
     [
       29,
@@ -544,7 +1272,23 @@
     ],
     [
       30,
-      48
+      46
+    ],
+    [
+      30,
+      111
+    ],
+    [
+      30,
+      113
+    ],
+    [
+      30,
+      168
+    ],
+    [
+      30,
+      175
     ],
     [
       31,
@@ -552,7 +1296,23 @@
     ],
     [
       32,
-      48
+      46
+    ],
+    [
+      32,
+      117
+    ],
+    [
+      32,
+      119
+    ],
+    [
+      32,
+      168
+    ],
+    [
+      32,
+      175
     ],
     [
       33,
@@ -560,7 +1320,23 @@
     ],
     [
       34,
-      48
+      46
+    ],
+    [
+      34,
+      123
+    ],
+    [
+      34,
+      125
+    ],
+    [
+      34,
+      168
+    ],
+    [
+      34,
+      175
     ],
     [
       35,
@@ -568,7 +1344,23 @@
     ],
     [
       36,
-      48
+      46
+    ],
+    [
+      36,
+      129
+    ],
+    [
+      36,
+      131
+    ],
+    [
+      36,
+      168
+    ],
+    [
+      36,
+      175
     ],
     [
       37,
@@ -576,7 +1368,23 @@
     ],
     [
       38,
-      48
+      46
+    ],
+    [
+      38,
+      135
+    ],
+    [
+      38,
+      137
+    ],
+    [
+      38,
+      168
+    ],
+    [
+      38,
+      175
     ],
     [
       39,
@@ -584,7 +1392,23 @@
     ],
     [
       40,
-      48
+      46
+    ],
+    [
+      40,
+      141
+    ],
+    [
+      40,
+      143
+    ],
+    [
+      40,
+      168
+    ],
+    [
+      40,
+      175
     ],
     [
       41,
@@ -592,71 +1416,211 @@
     ],
     [
       42,
-      48
+      46
+    ],
+    [
+      42,
+      147
+    ],
+    [
+      42,
+      149
+    ],
+    [
+      42,
+      168
+    ],
+    [
+      42,
+      175
     ],
     [
       43,
-      44
+      45
     ],
     [
       44,
-      48
+      43
     ],
     [
       45,
-      47
+      168
+    ],
+    [
+      45,
+      173
+    ],
+    [
+      45,
+      175
     ],
     [
       46,
-      45
+      48
     ],
     [
-      47,
-      71
+      46,
+      49
     ],
     [
-      48,
+      46,
       50
     ],
     [
-      48,
+      46,
       51
     ],
     [
-      48,
-      52
+      47,
+      46
     ],
     [
       48,
-      53
+      173
     ],
     [
       49,
-      48
+      173
     ],
     [
       50,
-      71
+      173
     ],
     [
       51,
-      71
+      173
     ],
     [
       52,
-      71
+      168
+    ],
+    [
+      52,
+      175
     ],
     [
       53,
-      71
+      15
+    ],
+    [
+      53,
+      18
+    ],
+    [
+      53,
+      21
+    ],
+    [
+      53,
+      23
+    ],
+    [
+      53,
+      25
+    ],
+    [
+      53,
+      27
+    ],
+    [
+      53,
+      29
+    ],
+    [
+      53,
+      31
+    ],
+    [
+      53,
+      33
+    ],
+    [
+      53,
+      35
+    ],
+    [
+      53,
+      37
+    ],
+    [
+      53,
+      39
+    ],
+    [
+      53,
+      41
+    ],
+    [
+      53,
+      43
+    ],
+    [
+      53,
+      46
+    ],
+    [
+      53,
+      84
+    ],
+    [
+      53,
+      91
+    ],
+    [
+      53,
+      97
+    ],
+    [
+      53,
+      103
+    ],
+    [
+      53,
+      109
+    ],
+    [
+      53,
+      115
+    ],
+    [
+      53,
+      121
+    ],
+    [
+      53,
+      127
+    ],
+    [
+      53,
+      133
+    ],
+    [
+      53,
+      139
+    ],
+    [
+      53,
+      145
+    ],
+    [
+      53,
+      151
+    ],
+    [
+      53,
+      153
     ],
     [
       54,
-      17
+      15
     ],
     [
       54,
-      20
+      18
+    ],
+    [
+      54,
+      21
     ],
     [
       54,
@@ -704,55 +1668,63 @@
     ],
     [
       54,
-      45
+      46
     ],
     [
       54,
-      48
+      84
+    ],
+    [
+      54,
+      91
+    ],
+    [
+      54,
+      97
+    ],
+    [
+      54,
+      103
+    ],
+    [
+      54,
+      109
+    ],
+    [
+      54,
+      115
+    ],
+    [
+      54,
+      121
+    ],
+    [
+      54,
+      127
+    ],
+    [
+      54,
+      133
+    ],
+    [
+      54,
+      139
+    ],
+    [
+      54,
+      145
+    ],
+    [
+      54,
+      151
+    ],
+    [
+      54,
+      153
     ],
     [
       55,
-      20
-    ],
-    [
-      55,
-      23
-    ],
-    [
-      55,
-      25
-    ],
-    [
-      55,
-      27
-    ],
-    [
-      55,
-      29
-    ],
-    [
-      55,
-      31
-    ],
-    [
-      55,
-      33
-    ],
-    [
-      55,
-      35
-    ],
-    [
-      55,
-      37
-    ],
-    [
-      55,
-      39
-    ],
-    [
-      55,
-      41
+      18
     ],
     [
       55,
@@ -760,55 +1732,11 @@
     ],
     [
       55,
-      45
+      84
     ],
     [
       56,
-      17
-    ],
-    [
-      56,
-      20
-    ],
-    [
-      56,
-      23
-    ],
-    [
-      56,
-      25
-    ],
-    [
-      56,
-      27
-    ],
-    [
-      56,
-      29
-    ],
-    [
-      56,
-      31
-    ],
-    [
-      56,
-      33
-    ],
-    [
-      56,
-      35
-    ],
-    [
-      56,
-      37
-    ],
-    [
-      56,
-      39
-    ],
-    [
-      56,
-      41
+      21
     ],
     [
       56,
@@ -816,19 +1744,31 @@
     ],
     [
       56,
-      45
+      91
     ],
     [
-      56,
-      48
+      57,
+      23
+    ],
+    [
+      57,
+      43
+    ],
+    [
+      57,
+      97
     ],
     [
       58,
-      39
+      25
     ],
     [
       58,
-      45
+      43
+    ],
+    [
+      58,
+      103
     ],
     [
       59,
@@ -836,39 +1776,63 @@
     ],
     [
       59,
-      45
+      43
+    ],
+    [
+      59,
+      109
     ],
     [
       60,
+      29
+    ],
+    [
+      60,
+      43
+    ],
+    [
+      60,
+      115
+    ],
+    [
+      61,
+      31
+    ],
+    [
+      61,
+      43
+    ],
+    [
+      61,
+      121
+    ],
+    [
+      62,
+      33
+    ],
+    [
+      62,
+      43
+    ],
+    [
+      62,
+      127
+    ],
+    [
+      63,
       41
     ],
     [
-      60,
-      45
-    ],
-    [
-      61,
-      20
-    ],
-    [
-      61,
-      45
-    ],
-    [
-      62,
-      25
-    ],
-    [
-      62,
-      45
+      63,
+      43
     ],
     [
       63,
-      23
+      151
     ],
     [
-      63,
-      45
+      64,
+      39
     ],
     [
       64,
@@ -876,23 +1840,59 @@
     ],
     [
       64,
-      45
+      145
     ],
     [
       65,
+      37
+    ],
+    [
+      65,
+      43
+    ],
+    [
+      65,
+      139
+    ],
+    [
+      66,
+      35
+    ],
+    [
+      66,
+      43
+    ],
+    [
+      66,
+      133
+    ],
+    [
+      67,
+      18
+    ],
+    [
+      67,
+      21
+    ],
+    [
+      67,
+      23
+    ],
+    [
+      67,
+      25
+    ],
+    [
+      67,
+      27
+    ],
+    [
+      67,
       29
     ],
     [
-      65,
-      45
-    ],
-    [
-      66,
+      67,
       31
-    ],
-    [
-      66,
-      45
     ],
     [
       67,
@@ -900,31 +1900,651 @@
     ],
     [
       67,
-      45
-    ],
-    [
-      68,
       35
     ],
     [
-      68,
-      45
-    ],
-    [
-      69,
+      67,
       37
     ],
     [
-      69,
-      45
+      67,
+      39
     ],
     [
-      70,
-      71
+      67,
+      41
     ],
     [
-      71,
-      57
+      67,
+      43
+    ],
+    [
+      67,
+      84
+    ],
+    [
+      67,
+      91
+    ],
+    [
+      67,
+      97
+    ],
+    [
+      67,
+      103
+    ],
+    [
+      67,
+      109
+    ],
+    [
+      67,
+      115
+    ],
+    [
+      67,
+      121
+    ],
+    [
+      67,
+      127
+    ],
+    [
+      67,
+      133
+    ],
+    [
+      67,
+      139
+    ],
+    [
+      67,
+      145
+    ],
+    [
+      67,
+      151
+    ],
+    [
+      68,
+      153
+    ],
+    [
+      68,
+      173
+    ],
+    [
+      72,
+      174
+    ],
+    [
+      73,
+      174
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      75,
+      168
+    ],
+    [
+      75,
+      175
+    ],
+    [
+      76,
+      175
+    ],
+    [
+      77,
+      175
+    ],
+    [
+      78,
+      80
+    ],
+    [
+      79,
+      78
+    ],
+    [
+      79,
+      87
+    ],
+    [
+      79,
+      93
+    ],
+    [
+      79,
+      99
+    ],
+    [
+      79,
+      105
+    ],
+    [
+      79,
+      111
+    ],
+    [
+      79,
+      117
+    ],
+    [
+      79,
+      123
+    ],
+    [
+      79,
+      129
+    ],
+    [
+      79,
+      135
+    ],
+    [
+      79,
+      141
+    ],
+    [
+      79,
+      147
+    ],
+    [
+      80,
+      155
+    ],
+    [
+      81,
+      83
+    ],
+    [
+      82,
+      81
+    ],
+    [
+      82,
+      89
+    ],
+    [
+      82,
+      95
+    ],
+    [
+      82,
+      101
+    ],
+    [
+      82,
+      107
+    ],
+    [
+      82,
+      113
+    ],
+    [
+      82,
+      119
+    ],
+    [
+      82,
+      125
+    ],
+    [
+      82,
+      131
+    ],
+    [
+      82,
+      137
+    ],
+    [
+      82,
+      143
+    ],
+    [
+      82,
+      149
+    ],
+    [
+      83,
+      159
+    ],
+    [
+      84,
+      86
+    ],
+    [
+      85,
+      84
+    ],
+    [
+      85,
+      91
+    ],
+    [
+      85,
+      97
+    ],
+    [
+      85,
+      103
+    ],
+    [
+      85,
+      109
+    ],
+    [
+      85,
+      115
+    ],
+    [
+      85,
+      121
+    ],
+    [
+      85,
+      127
+    ],
+    [
+      85,
+      133
+    ],
+    [
+      85,
+      139
+    ],
+    [
+      85,
+      145
+    ],
+    [
+      85,
+      151
+    ],
+    [
+      86,
+      155
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      88,
+      155
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      90,
+      159
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      92,
+      155
+    ],
+    [
+      93,
+      94
+    ],
+    [
+      94,
+      155
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      96,
+      159
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      98,
+      155
+    ],
+    [
+      99,
+      100
+    ],
+    [
+      100,
+      155
+    ],
+    [
+      101,
+      102
+    ],
+    [
+      102,
+      159
+    ],
+    [
+      103,
+      104
+    ],
+    [
+      104,
+      155
+    ],
+    [
+      105,
+      106
+    ],
+    [
+      106,
+      155
+    ],
+    [
+      107,
+      108
+    ],
+    [
+      108,
+      159
+    ],
+    [
+      109,
+      110
+    ],
+    [
+      110,
+      155
+    ],
+    [
+      111,
+      112
+    ],
+    [
+      112,
+      155
+    ],
+    [
+      113,
+      114
+    ],
+    [
+      114,
+      159
+    ],
+    [
+      115,
+      116
+    ],
+    [
+      116,
+      155
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      118,
+      155
+    ],
+    [
+      119,
+      120
+    ],
+    [
+      120,
+      159
+    ],
+    [
+      121,
+      122
+    ],
+    [
+      122,
+      155
+    ],
+    [
+      123,
+      124
+    ],
+    [
+      124,
+      155
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      126,
+      159
+    ],
+    [
+      127,
+      128
+    ],
+    [
+      128,
+      155
+    ],
+    [
+      129,
+      130
+    ],
+    [
+      130,
+      155
+    ],
+    [
+      131,
+      132
+    ],
+    [
+      132,
+      159
+    ],
+    [
+      133,
+      134
+    ],
+    [
+      134,
+      155
+    ],
+    [
+      135,
+      136
+    ],
+    [
+      136,
+      155
+    ],
+    [
+      137,
+      138
+    ],
+    [
+      138,
+      159
+    ],
+    [
+      139,
+      140
+    ],
+    [
+      140,
+      155
+    ],
+    [
+      141,
+      142
+    ],
+    [
+      142,
+      155
+    ],
+    [
+      143,
+      144
+    ],
+    [
+      144,
+      159
+    ],
+    [
+      145,
+      146
+    ],
+    [
+      146,
+      155
+    ],
+    [
+      147,
+      148
+    ],
+    [
+      148,
+      155
+    ],
+    [
+      149,
+      150
+    ],
+    [
+      150,
+      159
+    ],
+    [
+      151,
+      152
+    ],
+    [
+      152,
+      155
+    ],
+    [
+      154,
+      153
+    ],
+    [
+      155,
+      157
+    ],
+    [
+      155,
+      158
+    ],
+    [
+      156,
+      155
+    ],
+    [
+      157,
+      174
+    ],
+    [
+      158,
+      174
+    ],
+    [
+      159,
+      161
+    ],
+    [
+      160,
+      159
+    ],
+    [
+      161,
+      174
+    ],
+    [
+      162,
+      168
+    ],
+    [
+      162,
+      175
+    ],
+    [
+      163,
+      168
+    ],
+    [
+      163,
+      175
+    ],
+    [
+      164,
+      168
+    ],
+    [
+      164,
+      175
+    ],
+    [
+      165,
+      168
+    ],
+    [
+      165,
+      175
+    ],
+    [
+      166,
+      175
+    ],
+    [
+      167,
+      74
+    ],
+    [
+      168,
+      166
+    ],
+    [
+      169,
+      3
+    ],
+    [
+      170,
+      70
+    ],
+    [
+      170,
+      173
+    ],
+    [
+      170,
+      174
+    ],
+    [
+      171,
+      172
+    ],
+    [
+      172,
+      14
+    ],
+    [
+      173,
+      52
+    ],
+    [
+      174,
+      162
     ]
   ],
   "provenance": [
@@ -938,11 +2558,15 @@
     ],
     [
       2,
-      3
+      4
     ],
     [
       2,
       5
+    ],
+    [
+      2,
+      6
     ],
     [
       2,
@@ -958,159 +2582,59 @@
     ],
     [
       2,
-      10
+      69
     ],
     [
       2,
-      11
+      70
     ],
     [
       2,
-      12
+      169
     ],
     [
       2,
-      13
+      170
     ],
     [
       2,
-      14
+      171
     ],
     [
       2,
-      15
+      172
     ],
     [
-      2,
-      17
+      4,
+      53
     ],
     [
-      2,
-      20
-    ],
-    [
-      2,
-      23
-    ],
-    [
-      2,
-      25
-    ],
-    [
-      2,
-      27
-    ],
-    [
-      2,
-      29
-    ],
-    [
-      2,
-      31
-    ],
-    [
-      2,
-      33
-    ],
-    [
-      2,
-      35
-    ],
-    [
-      2,
-      37
-    ],
-    [
-      2,
-      39
-    ],
-    [
-      2,
-      41
-    ],
-    [
-      2,
-      43
-    ],
-    [
-      2,
-      45
-    ],
-    [
-      2,
-      48
-    ],
-    [
-      2,
-      71
-    ],
-    [
-      3,
-      4
-    ],
-    [
-      5,
-      6
-    ],
-    [
-      7,
+      4,
       54
     ],
     [
-      7,
-      55
-    ],
-    [
-      7,
-      56
-    ],
-    [
-      8,
-      58
-    ],
-    [
-      8,
-      59
-    ],
-    [
-      8,
-      60
-    ],
-    [
-      8,
-      61
-    ],
-    [
-      8,
-      62
-    ],
-    [
-      8,
-      63
-    ],
-    [
-      8,
-      64
-    ],
-    [
-      8,
-      65
-    ],
-    [
-      8,
-      66
-    ],
-    [
-      8,
+      4,
       67
     ],
     [
-      8,
-      68
+      9,
+      10
     ],
     [
-      8,
-      69
+      9,
+      11
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      9,
+      15
     ],
     [
       9,
@@ -1122,26 +2646,134 @@
     ],
     [
       9,
+      23
+    ],
+    [
+      9,
+      25
+    ],
+    [
+      9,
+      27
+    ],
+    [
+      9,
+      29
+    ],
+    [
+      9,
+      31
+    ],
+    [
+      9,
+      33
+    ],
+    [
+      9,
+      35
+    ],
+    [
+      9,
+      37
+    ],
+    [
+      9,
+      39
+    ],
+    [
+      9,
+      41
+    ],
+    [
+      9,
+      43
+    ],
+    [
+      9,
       46
     ],
     [
       9,
-      49
+      173
     ],
     [
-      9,
-      70
+      10,
+      55
     ],
     [
-      15,
+      10,
+      56
+    ],
+    [
+      10,
+      57
+    ],
+    [
+      10,
+      58
+    ],
+    [
+      10,
+      59
+    ],
+    [
+      10,
+      60
+    ],
+    [
+      10,
+      61
+    ],
+    [
+      10,
+      62
+    ],
+    [
+      10,
+      63
+    ],
+    [
+      10,
+      64
+    ],
+    [
+      10,
+      65
+    ],
+    [
+      10,
+      66
+    ],
+    [
+      11,
       16
     ],
     [
-      17,
+      11,
       19
     ],
     [
-      20,
+      11,
+      44
+    ],
+    [
+      11,
+      47
+    ],
+    [
+      11,
+      68
+    ],
+    [
+      15,
+      17
+    ],
+    [
+      18,
+      20
+    ],
+    [
+      21,
       22
     ],
     [
@@ -1186,31 +2818,435 @@
     ],
     [
       43,
-      44
+      45
     ],
     [
-      45,
-      47
+      46,
+      48
     ],
     [
-      48,
+      46,
+      49
+    ],
+    [
+      46,
       50
     ],
     [
-      48,
+      46,
       51
     ],
     [
-      48,
-      52
+      69,
+      71
     ],
     [
-      48,
-      53
+      69,
+      72
+    ],
+    [
+      69,
+      73
+    ],
+    [
+      69,
+      78
+    ],
+    [
+      69,
+      81
+    ],
+    [
+      69,
+      84
+    ],
+    [
+      69,
+      87
+    ],
+    [
+      69,
+      89
+    ],
+    [
+      69,
+      91
+    ],
+    [
+      69,
+      93
+    ],
+    [
+      69,
+      95
+    ],
+    [
+      69,
+      97
+    ],
+    [
+      69,
+      99
+    ],
+    [
+      69,
+      101
+    ],
+    [
+      69,
+      103
+    ],
+    [
+      69,
+      105
+    ],
+    [
+      69,
+      107
+    ],
+    [
+      69,
+      109
+    ],
+    [
+      69,
+      111
+    ],
+    [
+      69,
+      113
+    ],
+    [
+      69,
+      115
+    ],
+    [
+      69,
+      117
+    ],
+    [
+      69,
+      119
+    ],
+    [
+      69,
+      121
+    ],
+    [
+      69,
+      123
+    ],
+    [
+      69,
+      125
+    ],
+    [
+      69,
+      127
+    ],
+    [
+      69,
+      129
+    ],
+    [
+      69,
+      131
+    ],
+    [
+      69,
+      133
+    ],
+    [
+      69,
+      135
+    ],
+    [
+      69,
+      137
+    ],
+    [
+      69,
+      139
+    ],
+    [
+      69,
+      141
+    ],
+    [
+      69,
+      143
+    ],
+    [
+      69,
+      145
+    ],
+    [
+      69,
+      147
+    ],
+    [
+      69,
+      149
+    ],
+    [
+      69,
+      151
+    ],
+    [
+      69,
+      153
+    ],
+    [
+      69,
+      155
+    ],
+    [
+      69,
+      159
+    ],
+    [
+      69,
+      174
+    ],
+    [
+      70,
+      74
+    ],
+    [
+      70,
+      76
+    ],
+    [
+      70,
+      77
+    ],
+    [
+      70,
+      163
+    ],
+    [
+      70,
+      164
+    ],
+    [
+      70,
+      165
+    ],
+    [
+      70,
+      167
+    ],
+    [
+      70,
+      168
+    ],
+    [
+      70,
+      175
     ],
     [
       71,
-      57
+      79
+    ],
+    [
+      71,
+      82
+    ],
+    [
+      71,
+      85
+    ],
+    [
+      71,
+      154
+    ],
+    [
+      71,
+      156
+    ],
+    [
+      71,
+      160
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      78,
+      80
+    ],
+    [
+      81,
+      83
+    ],
+    [
+      84,
+      86
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      93,
+      94
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      99,
+      100
+    ],
+    [
+      101,
+      102
+    ],
+    [
+      103,
+      104
+    ],
+    [
+      105,
+      106
+    ],
+    [
+      107,
+      108
+    ],
+    [
+      109,
+      110
+    ],
+    [
+      111,
+      112
+    ],
+    [
+      113,
+      114
+    ],
+    [
+      115,
+      116
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      119,
+      120
+    ],
+    [
+      121,
+      122
+    ],
+    [
+      123,
+      124
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      127,
+      128
+    ],
+    [
+      129,
+      130
+    ],
+    [
+      131,
+      132
+    ],
+    [
+      133,
+      134
+    ],
+    [
+      135,
+      136
+    ],
+    [
+      137,
+      138
+    ],
+    [
+      139,
+      140
+    ],
+    [
+      141,
+      142
+    ],
+    [
+      143,
+      144
+    ],
+    [
+      145,
+      146
+    ],
+    [
+      147,
+      148
+    ],
+    [
+      149,
+      150
+    ],
+    [
+      151,
+      152
+    ],
+    [
+      155,
+      157
+    ],
+    [
+      155,
+      158
+    ],
+    [
+      159,
+      161
+    ],
+    [
+      168,
+      166
+    ],
+    [
+      169,
+      3
+    ],
+    [
+      172,
+      14
+    ],
+    [
+      173,
+      52
+    ],
+    [
+      174,
+      162
     ]
   ]
 }

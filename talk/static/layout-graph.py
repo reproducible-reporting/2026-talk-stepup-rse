@@ -10,9 +10,11 @@ Because it defines a step, it must itself be a planning step:
 
     call("static/layout-graph.py", "work", inp=[path_json, path_toml], planning=True)
 
-The layout is computed for the union of both edge sets,
+By default, the layout is computed for the union of both edge sets,
 so that draw-graph.py can draw both graphs with the same node positions,
 and the two figures can be alternated on slides.
+With `provenance = false`, only the dependency edges are used,
+and draw-graph.py only draws the dependency graph.
 Edges point upwards, from inputs and creators at the bottom to outputs and products at the top.
 """
 
@@ -57,6 +59,9 @@ class Settings:
     # A seed other than 0 shuffles this order, which gives a different layout.
     # Try a few seeds and keep the one with the nicest layout.
     seed: int = 0
+    # Set to false to ignore the provenance edges, if only the dependency graph is shown.
+    # Otherwise, dot reserves space for edges that are not visible in the dependency graph.
+    provenance: bool = True
 
     @classmethod
     def from_toml(cls, path_toml: str) -> Settings:
@@ -85,12 +90,14 @@ def work(inp: list[str], dest: str = "output"):
     path_layout = Path(dest) / f"{path_json.stem}-layout.json"
     amend(out=path_dot)
 
-    # Load the union of both graphs into a networkx datastructure, with all nodes.
+    # Load the union of both graphs (or only the dependency graph) into a networkx datastructure,
+    # with all nodes.
     with open(path_json) as fh:
         data = json.load(fh)
     graph = nx.empty_graph(len(data["nodes"]), nx.DiGraph)
     graph.add_edges_from(data["dependency"])
-    graph.add_edges_from(data["provenance"])
+    if settings.provenance:
+        graph.add_edges_from(data["provenance"])
 
     # Write the input for dot and let StepUp run dot in a separate step.
     # Unchanged settings give the same input for dot, in which case StepUp skips dot.

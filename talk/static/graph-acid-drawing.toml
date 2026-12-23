@@ -3,66 +3,59 @@
 
 # In node labels, `*` matches any sequence of characters.
 # Groups of similar nodes (generated datasets, kernels and plots) are labeled
-# with one representative at the edge of the group.
+# with one representative, chosen such that the text does not cover other nodes.
+# These choices depend on the layout: review them after changing graph-acid-layout.toml.
+
+# Thin edges and small arrowheads, because there are many of them.
+edge_width = 0.7
+arrow_size = 6
 
 # Overview file
 
 [[highlight]]
-node = "overview.pdf"
+node = "sd-sync-zenodo sync_zenodo.yaml *"
+text = "sd-sync-zenodo"
+side = "above"
+
+[[highlight]]
+node = "3_zenodo/sync_zenodo_inventory.jsonl"
+text = "sync_zenodo_inventory.jsonl"
 side = "left"
 
 [[highlight]]
-node = "sr-compile-typst overview.typ overview.pdf *"
-text = "sr-compile-typst"
-side = "left"
-
+node = "sd-make-inventory sync_zenodo_inventory.jsonl *"
+text = "sd-make-inventory"
 
 [[highlight]]
-node = "../acidic/src/acidic/__init__.py"
+node = "acidic/src/acidic/__init__.py"
 text = "acidic library"
-side = "left"
+side = "below"
 
 [[highlight]]
-node = "kernels/exp2.py"
+node = "1_dataset/kernels/exp1p.py"
 text = "12 × kernels/*.py"
-side = "right"
+side = "below"
 
 [[highlight]]
-node = "./scripts/generate.py * pow1exp output/pow1exp.zip"
+node = "./scripts/generate.py * pow1p *"
 text = "12 × ./generate.py"
-side = "left"
+side = "above"
 
 [[highlight]]
-node = "output/pow1exp.zip"
+node = "1_dataset/output/exp1w.zip"
 text = "12 × *.zip"
-side = "left"
-
-[[highlight]]
-node = "./scripts/summarize.py *"
-text = "./summarize.py"
-
-[[highlight]]
-node = "output/kernels.csv"
-side = "left"
-
-[[highlight]]
-node = "./scripts/plot.py *"
-text = "./plot.py"
-side = "left"
-
-[[highlight]]
-node = "output/plot_msds.svg"
-text = "4 × *.svg"
-side = "left"
+side = "right"
 
 # Git information
 
 [[highlight]]
 node = "git-version.txt"
+side = "above"
 
 [[highlight]]
-node = "git describe --tags --match 'v*' > git-version.txt"
-text = "git describe"
+node = "git log -n1 --pretty='%(describe:tags,match=v*) (%cs %h)' > git-version.txt"
+text = "git log"
+side = "left"
 
 # Workflow definition
 
@@ -72,4 +65,4 @@ side = "left"
 
 [[highlight]]
 node = "plan.py"
-side = "left"
+side = "below"

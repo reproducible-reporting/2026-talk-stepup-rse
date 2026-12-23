@@ -486,18 +486,9 @@
 */
 
 #slide[
-  #v(0.5cm)
   #image("output/graph-acid-dep.svg", width: 100%)
   #place(top+left)[*Dependency graph* of the ACID dataset]
 ]
-
-/*
-#slide[
-  #v(0.5cm)
-  #image("output/graph-acid-prov.svg", width: 100%)
-  #place(top+left)[*Provenance graph* of the ACID dataset]
-]
-*/
 
 #slide[
   = Recent article
