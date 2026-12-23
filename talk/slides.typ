@@ -227,7 +227,7 @@
     import anim: *
     sub(reveal("data"))
     sub(reveal("plot"))
-    sub(reveal("auth"))
+    sub(reveal("auth"), handout: true)
     sub(reveal("part", delay: 0.2), hide("data"), hide("plot"), hide("auth"))
     sub(reveal("exch"))
   }
